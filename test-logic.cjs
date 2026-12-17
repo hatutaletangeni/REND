@@ -4,7 +4,7 @@ function verify(source,mode='fallback'){
 const elements=new Map(),noop=()=>{};let staticUploads=0,framebufferChecks=0;
 const gl=new Proxy({FRAMEBUFFER_COMPLETE:mode==='fallback'?undefined:36053,checkFramebufferStatus:()=>{framebufferChecks++;return mode==='broken'?0:36053},getExtension:()=>mode==='hdr'?{}:null,createFramebuffer:()=>({}),createTexture:()=>({}),createRenderbuffer:()=>({}),STATIC_DRAW:35044,DYNAMIC_DRAW:35048,bufferData:(_target,_data,usage)=>{if(usage===35044)staticUploads++},getShaderParameter:()=>true,getProgramParameter:()=>true,createBuffer:()=>({}),createVertexArray:()=>({}),createShader:()=>({}),createProgram:()=>({}),getUniformLocation:()=>({})},{get:(o,k)=>k in o?o[k]:noop});
 const ctx2=new Proxy({},{get:()=>noop});function elem(id){if(!elements.has(id))elements.set(id,{style:{},classList:{toggle:noop},addEventListener:noop,getContext:k=>k==='webgl2'?gl:ctx2,requestPointerLock:noop,value:'',width:0,height:0});return elements.get(id)}
-const store={};const context={console:{log:noop,error:noop,warn:noop},Math,Float32Array,performance:{now:()=>0},document:{querySelector:()=>elem('world'),getElementById:elem,querySelectorAll:()=>[],addEventListener:noop,exitPointerLock:noop},window:{addEventListener:noop},matchMedia:()=>({matches:false}),requestAnimationFrame:noop,localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},innerWidth:1280,innerHeight:720,devicePixelRatio:1,uploadCount:()=>staticUploads,testMode:mode,framebufferCount:()=>framebufferChecks};
+const store={};const context={console:{log:noop,error:noop,warn:noop},Math,Float32Array,performance:{now:()=>0},document:{querySelector:()=>elem('world'),getElementById:elem,querySelectorAll:()=>[],addEventListener:noop,exitPointerLock:noop,createElement:()=>({style:{},appendChild:noop}),head:{appendChild:noop},body:{appendChild:noop}},window:{addEventListener:noop},matchMedia:()=>({matches:false}),requestAnimationFrame:noop,localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},innerWidth:1280,innerHeight:720,devicePixelRatio:1,uploadCount:()=>staticUploads,testMode:mode,framebufferCount:()=>framebufferChecks};
 const code=source.split('<script>')[1].split('</script>')[0];
 const tests=`
 const passed=[];function assert(name,value){if(!value)throw Error('FAIL '+name);passed.push(name);}
@@ -205,7 +205,32 @@ render(.016);resetGame();assert('new expedition resets desert and weapons',!dese
 
 
 
-return passed;
+
+{
+start();
+P.x=4;P.z=251;P.y=0;P.essence=10;
+assert('v0.13 companion recruitment',v013Interact()&&v013.recruited.includes('rook')&&P.essence===8);
+v013CompanionTick(.1);assert('recruited companion follows the player',Math.hypot(v013Companions[1].x-P.x,v013Companions[1].z-P.z)<10);
+desert.stage=2;v013SpawnBoss();const horizon=enemies.find(e=>e.walkingHorizon);
+assert('Walking Horizon spawns after the two desert echoes',!!horizon&&horizon.hp===680&&horizon.boss);
+hit(horizon,1000,'aether');assert('Walking Horizon defeat advances the boss state',v013.bossDefeated&&horizon.hp<=0);
+enemies.forEach(e=>e.hp=0);P.x=0;P.z=260;P.y=0;
+assert('convoy escort can be started',v013Interact()&&v013.convoy.started);
+v013.convoy.z=343;let convoyEssence=P.essence;v013ConvoyTick(1);
+assert('convoy arrival rewards the escort',v013.convoy.done&&P.essence===convoyEssence+4);
+desert.stage=3;P.x=0;P.z=348;P.y=0;P.essence=10;
+assert('skyship construction consumes the required Essences',v013Interact()&&v013.skyshipBuilt&&P.essence===5);
+keyAction('KeyO');assert('skyship boarding enables flight mode',v013.flying);
+v013.ship.y=25;v013FlightTick(.01);
+assert('flight reveals the Crown of Clouds',v013.crownVisited&&streetProps.some(p=>p.support));
+for(const n of v013.cloudNodes){v013.ship.x=n.x;v013.ship.y=n.y;v013.ship.z=n.z;P.x=n.x;P.y=n.y;P.z=n.z;assert('Crown memory beacon can be recovered',v013Interact()&&n.active);}
+assert('all three Crown memories complete the region',v013.cloudNodes.every(n=>n.active));
+const support=streetProps.find(p=>p.support&&p.hp>0);breakProp(support,1000);
+assert('structural support destruction collapses connected supports',streetProps.filter(p=>p.support).every(p=>p.hp<=0));
+save();const v013Save=JSON.parse(localStorage.getItem('rend-save-v1')).v013;
+assert('v0.13 progression persists in an optional save extension',v013Save.bossDefeated&&v013Save.skyshipBuilt&&v013Save.recruited.includes('rook')&&v013Save.cloudNodes.every(Boolean));
+}
+\nreturn passed;
 `;
 return new Function(...Object.keys(context),code+'\n'+tests)(...Object.values(context));
 }

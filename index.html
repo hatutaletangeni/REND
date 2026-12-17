@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>REND — The Unwritten World</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10131f;color:#e4e9ed;font-family:Arial,sans-serif}canvas#world{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 5px #000;letter-spacing:.06em}#stats{position:absolute;top:24px;left:25px;width:210px} .eyebrow{font-size:10px;letter-spacing:.23em;color:#9bbebf}.bar{height:6px;background:#101623bb;margin:6px 0 3px;border:1px solid #9bb1bf40}.bar i{display:block;height:100%;transition:width .15s}.small{font-size:10px;color:#bdc8d0}.statline{display:flex;justify-content:space-between;margin-top:7px;font-size:10px}#quest{position:absolute;right:26px;top:27px;text-align:right;max-width:320px;font-size:13px;line-height:1.5}#quest b{color:#e6c58b;letter-spacing:.14em;font-size:11px}#compass{position:absolute;left:50%;top:20px;transform:translateX(-50%);font-size:12px;color:#d8e1ed;text-align:center;letter-spacing:.3em}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:21px;color:#bfe7e7;opacity:.65}#bottom{position:absolute;bottom:25px;left:25px;display:flex;gap:8px}.slot{background:#111926aa;border:1px solid #93b4c451;padding:8px 10px;min-width:66px;font-size:10px}.slot strong{display:block;font-size:13px;color:#d7e9eb;letter-spacing:0;margin:4px 0}.slot.active{border-color:#b9e9db;background:#29484999}#ammo{position:absolute;right:26px;bottom:26px;text-align:right}#ammo strong{font-size:32px;letter-spacing:0}#prompt{position:absolute;left:50%;bottom:105px;transform:translateX(-50%);background:#101923c7;padding:10px 18px;border:1px solid #9bbcc36b;display:none;font-size:12px;text-align:center;min-width:180px}#notice{position:absolute;left:50%;top:23%;transform:translateX(-50%);text-align:center;color:#e8dbb6;font-size:14px;max-width:65%;opacity:0;transition:opacity .2s}#minimap{position:absolute;right:25px;top:125px;width:132px;height:132px;border:1px solid #99b4bc66;border-radius:50%;background:#101b24ba}#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#090e19e8,#0e1425b0 60%,#10162442);z-index:3}#panel{width:min(650px,90vw);padding:35px 45px;background:#101725e0;border:1px solid #9ab4c14a;box-shadow:0 12px 80px #0008;backdrop-filter:blur(10px)}h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(45px,9vw,96px);letter-spacing:.18em;margin:0;line-height:1;color:#e1e7f1}h2{font-size:14px;letter-spacing:.24em;color:#a4c8cd;font-weight:normal}p{font-size:14px;color:#b5c1cc;line-height:1.6}button,select{background:#1e3443;color:#e5f2f1;border:1px solid #7599a5; padding:11px 20px;cursor:pointer;font-size:13px;letter-spacing:.07em}button:hover{background:#35515d}#panel .keys{display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;color:#bacbd2;font-size:12px;margin:20px 0}kbd{color:#e3d1a4;font-family:inherit}#damage,#corrupt{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 115px 35px #cc2440;transition:opacity .2s}#corrupt{box-shadow:inset 0 0 145px 40px #a452ee}#touch{display:none;position:absolute;inset:0;pointer-events:none}#touch button{pointer-events:auto;position:absolute;border-radius:50%;width:48px;height:48px;padding:0;background:#172c3bad;touch-action:none}#touch .move{left:18px;bottom:90px;display:grid;grid-template-columns:repeat(3,48px);gap:4px;position:absolute;pointer-events:auto}#touch .move button{position:static}#touch .actions{right:15px;bottom:90px;display:grid;grid-template-columns:repeat(2,48px);gap:5px;position:absolute;pointer-events:auto}#touch .actions button{position:static}@media(pointer:coarse){#touch{display:block}#bottom{display:none}#ammo{bottom:20px}#stats{left:12px;top:15px;width:140px}#quest{right:12px;top:15px;max-width:180px;font-size:11px}#minimap{right:12px;top:100px;width:96px;height:96px}#compass{top:12px;font-size:9px}#prompt{bottom:165px}#panel{padding:20px}#panel .keys{font-size:10px}}
-</style></head><body><canvas id="world"></canvas><div id="damage"></div><div id="corrupt"></div><div id="hud"><div id="stats"><div class="eyebrow">KAELEN / REND-TOUCHED</div><div class="statline"><span>VITALITY</span><span id="healthN">100</span></div><div class="bar"><i id="health" style="background:#cf8583;width:100%"></i></div><div class="statline"><span>STAMINA</span><span id="staminaN">100</span></div><div class="bar"><i id="stamina" style="background:#a5c9a7;width:100%"></i></div><div class="statline"><span>AETHER-SICKNESS</span><span id="sickN">0%</span></div><div class="bar"><i id="sick" style="background:#a894e4;width:0%"></i></div><div class="small" id="status">STABLE · PHYSICAL</div></div><div id="quest"><b>THE UNFINISHED SIGNAL</b><br><span id="objective">Locate the forgotten relay.</span><br><span id="distance" class="small"></span></div><div id="compass">N · NE · E</div><canvas id="minimap" width="160" height="160"></canvas><div id="cross">·</div><div id="notice"></div><div id="prompt"></div><div id="bottom"><div class="slot active">1<strong>Rendblade</strong>MELEE</div><div class="slot">2<strong>Echo pistol</strong>RANGED</div><div class="slot">Q<strong>Sever</strong>WEAVE</div><div class="slot">X<strong>Bind</strong>SHIELD</div><div class="slot">V<strong>Aether-Sight</strong>ECHO</div></div><div id="ammo"><strong id="ammoN">08</strong> <span id="reserve">/ 48</span><div class="small" id="gear">RENDBLADE · UNFORGED</div></div></div><div id="touch"><div class="move"><span></span><button data-key="KeyW">▲</button><span></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button><button data-key="ShiftLeft">RUN</button><button data-key="Space">JUMP</button><button data-key="KeyF">GLIDE</button></div><div class="actions"><button data-key="KeyV">SIGHT</button><button data-key="KeyQ">WEAVE</button><button data-key="KeyX">BIND</button><button data-key="KeyE">USE</button><button data-key="KeyZ">ATK</button><button data-key="KeyT">SWAP</button><button data-key="KeyG">TETHER</button><button data-key="KeyR">RELOAD</button><button data-key="Escape">MENU</button></div></div><div id="overlay"><div id="panel"></div></div><script>
+</style></head><body><canvas id="world"></canvas><div id="damage"></div><div id="corrupt"></div><div id="hud"><div id="stats"><div class="eyebrow">KAELEN / REND-TOUCHED</div><div class="statline"><span>VITALITY</span><span id="healthN">100</span></div><div class="bar"><i id="health" style="background:#cf8583;width:100%"></i></div><div class="statline"><span>STAMINA</span><span id="staminaN">100</span></div><div class="bar"><i id="stamina" style="background:#a5c9a7;width:100%"></i></div><div class="statline"><span>AETHER-SICKNESS</span><span id="sickN">0%</span></div><div class="bar"><i id="sick" style="background:#a894e4;width:0%"></i></div><div class="small" id="status">STABLE · PHYSICAL</div></div><div id="quest"><b>THE UNFINISHED SIGNAL</b><br><span id="objective">Locate the forgotten relay.</span><br><span id="distance" class="small"></span></div><div id="compass">N · NE · E</div><canvas id="minimap" width="160" height="160"></canvas><div id="cross">·</div><div id="notice"></div><div id="prompt"></div><div id="bottom"><div class="slot active">1<strong>Rendblade</strong>MELEE</div><div class="slot">2<strong>Echo pistol</strong>RANGED</div><div class="slot">Q<strong>Sever</strong>WEAVE</div><div class="slot">X<strong>Bind</strong>SHIELD</div><div class="slot">V<strong>Aether-Sight</strong>ECHO</div></div><div id="ammo"><strong id="ammoN">08</strong> <span id="reserve">/ 48</span><div class="small" id="gear">RENDBLADE · UNFORGED</div></div></div><div id="touch"><div class="move"><span></span><button data-key="KeyW">▲</button><span></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button><button data-key="ShiftLeft">RUN</button><button data-key="Space">JUMP</button><button data-key="KeyF">GLIDE</button></div><div class="actions"><button data-key="KeyV">SIGHT</button><button data-key="KeyQ">WEAVE</button><button data-key="KeyX">BIND</button><button data-key="KeyE">USE</button><button data-key="KeyZ">ATK</button><button data-key="KeyT">SWAP</button><button data-key="KeyG">TETHER</button><button data-key="KeyR">RELOAD</button><button data-key="Escape">MENU</button><button data-key="KeyO">SHIP</button><button data-key="KeyC">DESCEND</button></div></div><div id="overlay"><div id="panel"></div></div><script>
 'use strict';
 const canvas=document.querySelector('#world'), gl=canvas.getContext('webgl2',{antialias:true,alpha:false}); const $=s=>document.getElementById(s); if(!gl){$('panel').innerHTML='<h2>WebGL 2 unavailable</h2><p>Open this file in a hardware-accelerated desktop browser.</p>';throw Error('WebGL2 required')}
 const PI=Math.PI, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z), vec=(x,y,z)=>[x,y,z];let seed=7441;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}const range=(a,b)=>a+(b-a)*rand();
@@ -162,7 +162,7 @@ function humanoid(x,y,z,yaw,scale,enemy=false,boss=false,hit=false,wraith=false,
 const uniforms=Object.fromEntries(['uVP','uEye','uTime','uSight','uHDR','uShadows','uLightVP','uShadow','uLamp[0]','uLampColor[0]'].map(k=>[k,gl.getUniformLocation(mainP,k)]));const su=Object.fromEntries(['time','yaw','pitch','sight'].map(k=>[k,gl.getUniformLocation(skyP,k)]));const staticMeshes=Object.fromEntries(Object.keys(meshes).map(k=>[k,mesh(k)]));let staticUploaded=false;function drawBatch(to){const isStatic=to===stat;for(let k in meshes){let a=to[k];if(!a.length)continue;let m=(isStatic?staticMeshes:meshes)[k];gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);if(!isStatic||!staticUploaded)gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),isStatic?gl.STATIC_DRAW:gl.DYNAMIC_DRAW);gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,a.length/16)}if(isStatic)staticUploaded=true;}let sightFade=0;
 function nearLights(x,y,z){const lights=[...streetLights,...(z>103?forest.lights:[]),...interiors.flatMap(b=>[{p:[b.x,3.9,b.z,11],c:[.18,.52,.62]},{p:[b.x,7.9,b.z,11],c:[.24,.46,.69]}]),...spellFX.map(f=>({p:[f.x,f.y+1,f.z,Math.max(2,f.r*f.life)],c:f.c.map(v=>v*2.2)})),{p:[anchor.x,2,anchor.z,12],c:[.22,.85,.92]},{p:[relay.x,3,relay.z,12],c:[.95,.56,.23]},{p:[P.x,P.y+1.4,P.z,P.shield>0?8:P.sight?5:.01],c:[.20,.65,.85]}];return lights.sort((a,b)=>Math.hypot(a.p[0]-x,a.p[1]-y,a.p[2]-z)-Math.hypot(b.p[0]-x,b.p[1]-y,b.p[2]-z)).slice(0,4);}function render(dt){let w=Math.max(1,Math.floor(innerWidth*Math.min(devicePixelRatio,1.5)*quality)),h=Math.max(1,Math.floor(innerHeight*Math.min(devicePixelRatio,1.5)*quality));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}sightFade=lerp(sightFade,P.sight?1:0,Math.min(1,dt*7));let fx=Math.sin(camYaw),fz=-Math.cos(camYaw),rangeCam=interiorAt(P.x,P.z)?3.2:6.7;let target=[P.x+fx*2.1,P.y+1.5-Math.sin(camPitch)*6,P.z+fz*2.1];let dest=[P.x-fx*rangeCam+Math.cos(camYaw)*.85,P.y+(rangeCam<4?2.35:3.7)+Math.sin(camPitch)*(rangeCam<4?1.1:4),P.z-fz*rangeCam+Math.sin(camYaw)*.85];for(let i=1;i<=8;i++){let u=i/8,xx=lerp(P.x,dest[0],u),zz=lerp(P.z,dest[2],u),yy=lerp(P.y+1.5,dest[1],u);if(collides(xx,zz,yy)){let v=(i-1)/8;dest=[lerp(P.x,dest[0],v),lerp(P.y+1.7,dest[1],v),lerp(P.z,dest[2],v)];break}}eye=eye.map((v,i)=>lerp(v,dest[i],Math.min(1,dt*13)));let vp=mul(perspective(PI/3,w/h,.1,380),look(eye,target));for(let k in dyn)dyn[k].length=0;
 humanoid(P.x,P.y,P.z,P.yaw,1);if(P.sick>50)D('crystal',P.x+.25,P.y+1.35,P.z,.22,.49,.27,purple,3,.8,0,0,-.3);if(P.shield>0){for(let j=0;j<3;j++){let y=P.y+.45+j*.52,r=1.0+(j===1?.24:0);for(let k=0;k<12;k++){let a=k*PI/6+time*.6,b=a+PI/6;line([P.x+Math.cos(a)*r,y,P.z+Math.sin(a)*r],[P.x+Math.cos(b)*r,y,P.z+Math.sin(b)*r],cr,.025,.9);}}for(let i=0;i<14;i++){let a=i*PI/7+time*.7;D('crystal',P.x+Math.cos(a)*1.15,P.y+1+Math.sin(i*2)*.25,P.z+Math.sin(a)*1.15,.12,.43,.12,cr,3,1,0,a,.25)}}if(P.glide){for(let s of [-1,1])for(let j=0;j<4;j++){let lx=s*(.5+j*.39),x=P.x+lx*Math.cos(P.yaw),z=P.z+lx*Math.sin(P.yaw);D('crystal',x,P.y+1.5-j*.07,z,.4,.18,1.5-j*.22,cr,3,.8,0,-P.yaw,s*.17)}}if(P.tether)line([P.x,P.y+1.4,P.z],[P.tether.x,P.tether.y,P.tether.z],cr,.07,1.7);
-for(let e of enemies)if(e.hp>0){let d=dist(P,e);if(d>90)continue;if(e.guardian)drawMother(e);else if(!e.boss&&!e.wraith&&creatureStats[e.species])drawCreature(e);else humanoid(e.x,e.y,e.z,e.yaw,e.boss?1.65:1,true,e.boss,e.hit>0,e.wraith,e);if(e.windup>0){if(e.rootAttack){let t=e.rootAttack==='roots'?e.rootTarget:e,r=e.rootAttack==='roots'?3.2:5.8;for(let i=0;i<24;i++){let a=i*PI/12;D('crystal',t.x+Math.cos(a)*r,.17,t.z+Math.sin(a)*r,.15,.34,.15,gold,3,1.1,0,a,0);}}if(e.charge)line([e.x,.1,e.z],[e.charge.x,.1,e.charge.z],gold,.11,1.1);let radius=e.slam?5.2:e.boss?1.7:creatureStats[e.species]?.reach*.55||1.05;for(let i=0;i<12;i++){let ang=i*PI/6;D('cube',e.x+Math.cos(ang)*radius,.06,e.z+Math.sin(ang)*radius,.22,.04,.10,[.95,.33,.09],0,1.4,0,-ang,0);}D('crystal',e.x,e.y+(e.guardian?5.7:e.boss?3.9:2.6),e.z,.19,.38,.19,gold,3,1.3,0,time*3,0);}if(e.enraged){for(let i=0;i<6;i++){let a=i*PI/3+time;D('crystal',e.x+Math.cos(a)*.8,e.y+2.7+Math.sin(time*4+i)*.2,e.z+Math.sin(a)*.8,.12,.42,.12,gold,3,.8,0,a,0);}}if(e.stagger>0)D('sphere',e.x,e.y+(e.boss?3.8:2.5),e.z,.25,.25,.25,cr,0,1.5);if(d<21){D('cube',e.x,e.y+(e.guardian?5.7:e.boss?3.5:2.2),e.z,1.0,.06,.08,[.12,.12,.16]);D('cube',e.x-(1-e.hp/e.max)*.48,e.y+(e.guardian?5.7:e.boss?3.5:2.2),e.z,Math.max(.02,e.hp/e.max),.07,.09,[.8,.24,.25],0,.5)}}for(let l of loot){D('crystal',l.x,l.y+.55+Math.sin(time*2)*.16,l.z,.33,.65,.33,gold,3,1,0,time,0)}for(let p of particles)D('cube',p.x,p.y,p.z,.07,.07,.07,p.c,0,1.1,time,0,0);for(let b of beams)line(b.a,b.b,b.c,.045,2);
+for(let e of enemies)if(e.hp>0){let d=dist(P,e);if(d>90)continue;if(e.guardian)drawMother(e);else if(!e.boss&&!e.wraith&&creatureStats[e.species])drawCreature(e);else humanoid(e.x,e.y,e.z,e.yaw,e.boss?1.65:1,true,e.boss,e.hit>0,e.wraith,e);if(e.windup>0){if(e.rootAttack){let t=e.rootAttack==='roots'?e.rootTarget:e,r=e.rootAttack==='roots'?3.2:5.8;for(let i=0;i<24;i++){let a=i*PI/12;D('crystal',t.x+Math.cos(a)*r,.17,t.z+Math.sin(a)*r,.15,.34,.15,gold,3,1.1,0,a,0);}}if(e.charge)line([e.x,.1,e.z],[e.charge.x,.1,e.charge.z],gold,.11,1.1);let radius=e.slam?5.2:e.boss?1.7:creatureStats[e.species]?.reach*.55||1.05;for(let i=0;i<12;i++){let ang=i*PI/6;D('cube',e.x+Math.cos(ang)*radius,.06,e.z+Math.sin(ang)*radius,.22,.04,.10,[.95,.33,.09],0,1.4,0,-ang,0);}D('crystal',e.x,e.y+(e.walkingHorizon?9.8:e.guardian?5.7:e.boss?3.9:2.6),e.z,.19,.38,.19,gold,3,1.3,0,time*3,0);}if(e.enraged){for(let i=0;i<6;i++){let a=i*PI/3+time;D('crystal',e.x+Math.cos(a)*.8,e.y+2.7+Math.sin(time*4+i)*.2,e.z+Math.sin(a)*.8,.12,.42,.12,gold,3,.8,0,a,0);}}if(e.stagger>0)D('sphere',e.x,e.y+(e.walkingHorizon?9.5:e.boss?3.8:2.5),e.z,.25,.25,.25,cr,0,1.5);if(d<21){D('cube',e.x,e.y+(e.walkingHorizon?10.1:e.guardian?5.7:e.boss?3.5:2.2),e.z,1.0,.06,.08,[.12,.12,.16]);D('cube',e.x-(1-e.hp/e.max)*.48,e.y+(e.guardian?5.7:e.boss?3.5:2.2),e.z,Math.max(.02,e.hp/e.max),.07,.09,[.8,.24,.25],0,.5)}}for(let l of loot){D('crystal',l.x,l.y+.55+Math.sin(time*2)*.16,l.z,.33,.65,.33,gold,3,1,0,time,0)}for(let p of particles)D('cube',p.x,p.y,p.z,.07,.07,.07,p.c,0,1.1,time,0,0);for(let b of beams)line(b.a,b.b,b.c,.045,2);
 for(let p of streetProps)if(p.hp>0&&dist(P,p)<85){if(p.kind==='glass'){D('cube',p.x,p.y+1,p.z,p.w,1.85,p.d,[.16,.42,.48],3,.18);D('cube',p.x,p.y+.10,p.z,p.w,.12,.20,metal);D('cube',p.x,p.y+1.94,p.z,p.w,.10,.20,metal);continue;}let c=p.kind==='crate'?[.31,.24,.17]:gray;D('cube',p.x,.46,p.z,1.28,.92,1.16,c);for(let side of [-1,1]){D('cube',p.x+side*.49,.47,p.z, .09,.96,1.22,metal);D('cube',p.x,.47,p.z+side*.59,1.16,.12,.06,gold,0,.12);}}
 for(let b of interiors)for(let c of [b.cache,b.upperCache])if(!c.taken&&dist(P,c)<60){D('cube',c.x,(c.y||0)+.25,c.z,1.1,.5,.82,metal);D('crystal',c.x,(c.y||0)+.76+Math.sin(time*2)*.1,c.z,.25,.43,.25,cr,3,1.1,0,time,0);}
 for(let p of debris)D('cube',p.x,p.y,p.z,p.size,p.size*.75,p.size*1.3,p.c,0,0,p.rot,p.rot*.7,0);
@@ -171,4 +171,261 @@ if(forest.visited&&P.z>70){if(contract){let t=territories[contract.target];D('cr
 for(let [id,v] of [['health',P.health],['stamina',P.stamina],['sick',P.sick]]){colorBar(id,v);$(id+'N').textContent=Math.ceil(v)+(id==='sick'?'%':'')} $('status').textContent=(P.sick>80?'CRITICAL':P.sick>50?'CORRUPTED':P.sick>25?'RESONANT':'STABLE')+' · '+(P.sight?'ECHO':'PHYSICAL')+(P.shield>0?' · BIND':'')+(parryTime>0?' · PARRY':'')+' · '+weavePatterns[weaveIndex].name;$('corrupt').style.opacity=Math.max(0,(P.sick-48)/100);$('damage').style.opacity=damageTimer*2.2;$('ammoN').textContent=String(P.ammo).padStart(2,'0');$('reserve').textContent='/ '+P.reserve;$('gear').textContent=(['RENDBLADE','ECHO PISTOL','GRAVHAMMER','THREADBOW'][P.weapon-1]||'RENDBLADE')+' · '+(forgeRecipes.find(r=>r.id===activeEssence)?.name.toUpperCase()||'UNFORGED')+' / '+P.essence+' ESS';document.querySelectorAll('.slot').forEach((s,i)=>s.classList.toggle('active',i===P.weapon-1||i===4&&P.sight));$('objective').textContent=P.z>238?'ASHEN EXPANSE · '+(desert.stage<2?'Horizon echoes '+desert.stage+'/2':desert.stage===2?'Defeat the vault guardian and recover the archive.':'The Broken Horizon complete.')+(desert.storm>.1?' · SANDSTORM':''):P.z>103?'VERDANT CATHEDRAL · '+(forest.stage<3?'Living memories '+forest.stage+'/3':forest.stage===3?'Reach the Heart and defeat the Mother of Roots.':'The Roots Remember complete.')+' · '+(allegiance>=0?factions[allegiance].name+' pledged · ':'Neutral · ')+(contract?'Deliver '+factions[contract.faction].name+' cargo to '+territories[contract.target].name:warLog):['Find the forgotten echo. Use Aether-Sight.','Restore the ancient relay.','Defeat The Unfallen at the ascent gate.','Open the ascent gate.','Aethelburg is calling. Explore freely.'][P.stage];$('distance').textContent=objective?Math.round(dist(P,objective))+' m · '+(P.z>103?'LIVING MEMORY':P.stage===0?'STORY-THREAD':P.stage===1?'RELAY':'ASCENT GATE'):'';let bearing=((camYaw*180/PI)%360+360)%360;$('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]+'  ·  '+Math.round(bearing)+'°';
 const mc=$('minimap').getContext('2d');mc.clearRect(0,0,160,160);mc.save();mc.beginPath();mc.arc(80,80,79,0,PI*2);mc.clip();mc.fillStyle='#121e29d9';mc.fillRect(0,0,160,160);let mscale=1.5;const mx=x=>80+(x-P.x)*mscale,mz=z=>80+(z-P.z)*mscale;mc.fillStyle='#4d5b65';for(let b of buildings)mc.fillRect(mx(b.x-b.w/2),mz(b.z-b.d/2),b.w*mscale,b.d*mscale);for(let [p,c] of [[anchor,'#7adbdc'],[forge,'#c7ae78'],[echo,'#b093ed'],[relay,'#dbb875'],[gate,'#b093ed']]){mc.fillStyle=c;mc.beginPath();mc.arc(mx(p.x),mz(p.z),3,0,PI*2);mc.fill()}mc.fillStyle='#e08076';for(let e of enemies)if(e.hp>0&&dist(P,e)<40){mc.beginPath();mc.arc(mx(e.x),mz(e.z),e.boss?4:2.4,0,PI*2);mc.fill()}mc.translate(80,80);mc.rotate(camYaw);mc.fillStyle='#dffafa';mc.beginPath();mc.moveTo(0,-7);mc.lineTo(-5,5);mc.lineTo(0,2);mc.lineTo(5,5);mc.closePath();mc.fill();mc.restore();}
 function loop(t){let dt=clamp((t-last)/1000,0,.05);last=t;time+=dt;update(dt);render(dt);requestAnimationFrame(loop)}menu();requestAnimationFrame(loop);window.addEventListener('pagehide',()=>{if(playing)save()});
+
+
+// ── REND v0.13 · The Walking Horizon ────────────────────────────────────────
+// Additive systems: the v0.12 simulation and save schema remain authoritative.
+const v013={
+  bossSpawned:false,bossDefeated:false,recruited:[],convoy:{started:false,done:false,x:0,z:260,hp:100,clock:0},
+  skyshipBuilt:false,flying:false,ship:{x:0,y:3,z:350},crownVisited:false,
+  cloudNodes:[{x:-24,y:25,z:315,active:false},{x:0,y:30,z:337,active:false},{x:24,y:25,z:315,active:false}],
+  cinematic:{title:'',sub:'',time:0},structuresAdded:false
+};
+const v013Companions=[
+  {id:'mira',name:'MIRA · RESONANCE SCOUT',x:-4,z:122,color:[.28,.72,.75],role:'reveals nearby echoes'},
+  {id:'rook',name:'ROOK · IRON WARDEN',x:4,z:251,color:[.72,.43,.27],role:'absorbs incoming pressure'},
+  {id:'sable',name:'SABLE · THREAD ARCHER',x:-5,z:254,color:[.64,.52,.82],role:'supports ranged combat'}
+];
+let v013CinematicNode=null;
+function v013Cinematic(title,sub){
+  v013.cinematic={title,sub,time:3.8};
+  if(!v013CinematicNode){
+    const style=document.createElement('style');
+    style.textContent='#v013-cinema{position:fixed;z-index:30;left:50%;top:25%;transform:translateX(-50%);width:min(720px,88vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s;text-shadow:0 3px 22px #000;font-family:Georgia,serif;color:#f2e8d6}#v013-cinema b{display:block;font-size:clamp(23px,5vw,48px);letter-spacing:.16em;font-weight:500}#v013-cinema span{display:block;margin-top:12px;font:11px/1.7 system-ui,sans-serif;letter-spacing:.2em;color:#d5c6a9;text-transform:uppercase}';
+    document.head.appendChild(style);
+    v013CinematicNode=document.createElement('div');v013CinematicNode.id='v013-cinema';document.body.appendChild(v013CinematicNode);
+  }
+  v013CinematicNode.innerHTML='<b>'+title+'</b><span>'+sub+'</span>';
+  v013CinematicNode.style.opacity='1';
+}
+function v013AddStructures(){
+  if(v013.structuresAdded)return;v013.structuresAdded=true;
+  for(let i=0;i<3;i++){
+    const x=(i-1)*5.2,z=326+(i===1?0:2);
+    const p={id:'v013-cloud-support-'+i,x,y:23.5,z,hp:65,max:65,kind:'stone',support:true,group:'crown-bridge'};
+    streetProps.push(p);
+  }
+}
+function v013SpawnBoss(){
+  if(v013.bossSpawned||desert.stage<2)return;
+  v013.bossSpawned=true;
+  const e=spawn(0,358,true,false,'glasshorn');
+  e.walkingHorizon=true;e.duneGuard=true;e.hp=e.max=680;e.speed=2.15;e.cd=1.4;e.windup=0;e.phase=1;e.slam=false;
+  v013Cinematic('THE WALKING HORIZON','A mountain of sand and memory has awakened.');
+  say('THE WALKING HORIZON · Break its armour. Survive the advancing storm.');
+}
+function v013BossTick(dt){
+  const e=enemies.find(v=>v.walkingHorizon);
+  if(!e||e.hp<=0)return;
+  const d=dist(P,e),dx=P.x-e.x,dz=P.z-e.z;
+  e.hit=Math.max(0,e.hit-dt);e.cd=Math.max(0,e.cd-dt);e.windup=Math.max(0,e.windup-dt);
+  e.phase=e.hp<e.max*.34?3:e.hp<e.max*.68?2:1;
+  if(e.windup<=0&&e.cd<=0&&d<15){
+    e.windup=1.05;e.cd=3.2;e.slam=true;
+    say(e.phase===3?'WALKING HORIZON · THE LAST MARCH':'WALKING HORIZON · Incoming ground rupture');
+  }
+  if(e.windup>0&&e.windup<.12&&e.slam){
+    e.slam=false;shock(e.x,1,e.z,gold,8+e.phase);
+    if(d<8+e.phase*1.2&&Math.abs(P.y-e.y)<4)damage(18+e.phase*5);
+  }
+  if(d>5.5){
+    const step=Math.min(d-4.5,e.speed*dt*(e.phase===3?1.45:1));
+    const nx=e.x+dx/Math.max(.01,d)*step,nz=e.z+dz/Math.max(.01,d)*step;
+    if(!collides(nx,e.z,e.y))e.x=nx;if(!collides(e.x,nz,e.y))e.z=nz;
+    e.yaw=Math.atan2(dx,-dz);e.moving=true;
+  }else e.moving=false;
+  if(e.phase>1)e.speed=2.15+(e.phase-1)*.55;
+}
+function v013Recruit(c){
+  if(v013.recruited.includes(c.id)){say(c.name+' is already travelling with you.');return true;}
+  if(P.essence<2){say('Recruitment requires 2 Essences.');return true;}
+  P.essence-=2;v013.recruited.push(c.id);v013Cinematic(c.name,'A new companion has joined your journey.');say(c.name+' recruited · '+c.role+'.');save();return true;
+}
+function v013CompanionTick(dt){
+  for(let i=0;i<v013Companions.length;i++){
+    const c=v013Companions[i];if(!v013.recruited.includes(c.id))continue;
+    if(v013.flying){c.x=lerp(c.x,v013.ship.x+(i-1)*1.15,Math.min(1,dt*2));c.z=lerp(c.z,v013.ship.z+1.8,Math.min(1,dt*2));c.y=lerp(c.y,v013.ship.y,Math.min(1,dt*2));continue;}
+    const angle=camYaw+(i-1)*.8,tx=P.x-Math.sin(angle)*2.6,tz=P.z+Math.cos(angle)*2.6;
+    c.x=lerp(c.x,tx,Math.min(1,dt*2.4));c.z=lerp(c.z,tz,Math.min(1,dt*2.4));c.y=P.y;
+    c.yaw=Math.atan2(P.x-c.x,-(P.z-c.z));
+    c.attack=(c.attack||0)-dt;
+    if(c.attack<=0){
+      const target=enemies.filter(e=>e.hp>0&&!e.walkingHorizon?dist(c,e)<10: e.hp>0&&dist(c,e)<13).sort((a,b)=>dist(c,a)-dist(c,b))[0];
+      if(target){hit(target,c.id==='sable'?10:c.id==='rook'?6:8,'companion');c.attack=c.id==='sable'?1.7:2.2;burst(target.x,target.y+1,target.z,c.color,3);}
+    }
+  }
+}
+function v013ConvoyTick(dt){
+  const c=v013.convoy;if(!c.started||c.done)return;
+  c.clock+=dt;
+  const threats=enemies.filter(e=>e.hp>0&&e.z>255&&e.z<345&&Math.hypot(e.x-c.x,e.z-c.z)<9);
+  if(threats.length)c.hp=Math.max(0,c.hp-dt*(3+threats.length*2.5));
+  else c.z=Math.min(344,c.z+dt*1.65);
+  if(c.hp<=0){c.started=false;say('CONVOY LOST · The route is no longer safe.');v013Cinematic('THE LAST CARRIAGE','The convoy did not make it through the Ashen Expanse.');save();}
+  else if(c.z>=344){c.done=true;P.essence+=4;P.reserve+=12;say('CONVOY SECURED · +4 Essences · +12 rounds');v013Cinematic('A ROAD REMEMBERED','The survivors reach the old horizon vault.');save();}
+}
+function v013BuildSkyship(){
+  if(v013.skyshipBuilt){say('SKYSHIP · Ready for flight. Press O beside the vessel.');return true;}
+  if(P.essence<5){say('The skyship frame requires 5 Essences.');return true;}
+  P.essence-=5;v013.skyshipBuilt=true;v013.ship={x:0,y:4,z:350};
+  v013Cinematic('THE SKYSHIP','The Crown of Clouds is no longer beyond reach.');
+  say('SKYSHIP CONSTRUCTED · Press O near the vessel to board.');save();return true;
+}
+function v013FlightTick(dt){
+  if(!v013.flying)return;
+  const f=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
+  const dx=Math.sin(camYaw)*f+Math.cos(camYaw)*r,dz=-Math.cos(camYaw)*f+Math.sin(camYaw)*r;
+  const mag=Math.max(1,Math.hypot(f,r));
+  v013.ship.x=clamp(v013.ship.x+dx/mag*12*dt,-92,92);
+  v013.ship.z=clamp(v013.ship.z+dz/mag*12*dt,245,362);
+  v013.ship.y=clamp(v013.ship.y+(Number(keys.has('Space'))-Number(keys.has('KeyC')))*9*dt,8,48);
+  v013.ship.y+=Math.sin(time*1.7)*.006;
+  P.x=v013.ship.x;P.y=v013.ship.y;P.z=v013.ship.z;P.vy=0;P.ground=false;P.tether=null;
+  if(!v013.crownVisited&&P.y>18&&P.z>285){v013.crownVisited=true;v013AddStructures();v013Cinematic('THE CROWN OF CLOUDS','A forgotten kingdom drifts above the storm.');say('NEW REGION · THE CROWN OF CLOUDS');}
+}
+function v013Interact(){
+  for(const c of v013Companions){if(dist(P,c)<3.1&&Math.abs(P.y-(c.y||0))<4)return v013Recruit(c);}
+  if(!v013.convoy.started&&!v013.convoy.done&&dist(P,{x:0,z:260})<5&&P.y<4){
+    v013.convoy.started=true;v013.convoy.x=0;v013.convoy.z=260;v013.convoy.hp=100;
+    v013Cinematic('CONVOY UNDER FIRE','Escort the survivors to the horizon vault. Keep the road clear.');
+    say('ESCORT STARTED · Defend the moving convoy.');save();return true;
+  }
+  if(v013.flying){
+    const node=v013.cloudNodes.find(n=>!n.active&&Math.hypot(P.x-n.x,P.z-n.z)<6&&Math.abs(P.y-n.y)<9);
+    if(node){node.active=true;P.essence+=2;shock(node.x,node.y,node.z,cr,5);say('CROWN MEMORY · '+v013.cloudNodes.filter(n=>n.active).length+'/3');if(v013.cloudNodes.every(n=>n.active)){P.essence+=6;v013Cinematic('THE CROWN REMEMBERS','The cloud kingdom has chosen its new keeper.');say('CROWN OF CLOUDS COMPLETE · +6 Essences');}save();return true;}
+    say('FLIGHT DECK · WASD steer · SPACE climb · C descend · O disembark');return true;
+  }
+  if(dist(P,desert.vault)<5&&P.y<6&&desert.stage>=3)return v013BuildSkyship();
+  return false;
+}
+function v013Tick(dt){
+  if(!playing)return;
+  if(desert.stage>=2)v013SpawnBoss();
+  v013BossTick(dt);v013CompanionTick(dt);v013ConvoyTick(dt);v013FlightTick(dt);
+  if(v013.cinematic.time>0){v013.cinematic.time-=dt;if(v013.cinematic.time<=0&&v013CinematicNode)v013CinematicNode.style.opacity='0';}
+  if(v013.skyshipBuilt&&!v013.flying){v013.ship.x=lerp(v013.ship.x,0,Math.min(1,dt*.5));v013.ship.z=lerp(v013.ship.z,350,Math.min(1,dt*.5));}
+}
+function v013DrawCompanion(c){
+  const yaw=c.yaw||0,walk=Math.sin(time*7+c.x)*.10,cy=c.y||0;
+  D('torso',c.x,cy+1.05,c.z,.54,1.05,.34,c.color,7);
+  D('head',c.x,cy+1.83,c.z,.34,.42,.32,[.55,.39,.29],7);
+  for(const side of [-1,1]){
+    D('limb',c.x+side*.22,cy+.48+walk,c.z,.17,.78,.18,c.color,7,0,walk*side,0,0);
+    D('limb',c.x+side*.34,cy+1.02,c.z-.03,.15,.7,.15,[.58,.48,.36],7,0,0,0,side*.22);
+  }
+  D('crystal',c.x,cy+2.17,c.z,.10,.18,.10,cr,3,.7,0,time,0);
+}
+function v013DrawSkyship(){
+  const s=v013.ship,bob=Math.sin(time*1.7)*.18,y=s.y+bob;
+  D('cube',s.x,y,s.z,5.6,.75,9,[.25,.28,.31],7,.35,0,0,0);
+  D('cube',s.x,y+.55,s.z-1.3,3.1,.95,3.1,[.43,.34,.25],7,.2);
+  D('cube',s.x,y+1.1,s.z-3.4,.7,3.3,.7,metal,7);
+  D('cube',s.x,y+2.65,s.z-3.4,4.5,.16,.16,gold,0,.8);
+  D('cylinder',s.x,y+1.5,s.z+3.1,1.15,.25,1.15,cr,3,.65,0,time,0);
+  for(let side of [-1,1]){
+    D('plate',s.x+side*3.7,y+.18,s.z,.8,.18,6.8,[.39,.43,.45],7,.12,0,side*.04,0);
+    D('cylinder',s.x+side*3.5,y-.35,s.z+1.4,.16,1.8,.16,gold,0,.4,time*2,0);
+  }
+  if(v013.flying)for(let i=0;i<12;i++){const a=i*PI/6+time*.18;D('crystal',s.x+Math.cos(a)*4.6,y+Math.sin(a*.8)*.4,s.z+Math.sin(a)*4.6,.12,.38,.12,cr,3,.65,0,a,0);}
+}
+function v013DrawWorld(){
+  for(const c of v013Companions){if(v013.recruited.includes(c.id))v013DrawCompanion(c);else if(dist(P,c)<36)v013DrawCompanion(c);}
+  if(v013.convoy.started||v013.convoy.done){
+    const c=v013.convoy;D('cube',c.x,.8,c.z,3.4,1.25,4.6,[.38,.27,.18],7);
+    D('cube',c.x,1.75,c.z-.35,2.7,.65,2.8,[.55,.38,.23],7);
+    for(const side of [-1,1])for(const end of [-1,1])D('cylinder',c.x+side*1.7,.45,c.z+end*1.6,.43,.22,.43,[.08,.09,.11],0,.3,time*3,0);
+  }
+  if(v013.skyshipBuilt)v013DrawSkyship();
+  if(v013.crownVisited){
+    for(const n of v013.cloudNodes){
+      D('cube',n.x,n.y-1.2,n.z,9,.8,9,[.48,.55,.59],7,.5);
+      D('crystal',n.x,n.y+1.1,n.z,.75,2.2,.75,n.active?gold:cr,3,1.2,0,time,0);
+    }
+    for(let i=0;i<14;i++){const x=-38+i*5.8,z=331+Math.sin(i*1.7)*8;D('sphere',x,18+Math.sin(time*.7+i)*.6,z,2.8,.75,2.8,[.73,.79,.82],7);}
+  }
+  for(const p of streetProps)if(p.support&&p.hp>0)D('cube',p.x,p.y,p.z,.75,5,.75,[.34,.39,.43],7);
+}
+const v013BaseUpdate=update;
+update=function(dt){v013BaseUpdate(dt);v013Tick(dt);};
+const v013BaseRender=render;
+const v013BaseHumanoid=humanoid;
+function v013DrawBoss(e){
+  const gait=e.moving?Math.sin(time*4)*.22:Math.sin(time*1.5)*.035;
+  const c=e.hit>0?[.72,.54,.39]:[.35,.25,.20],armor=e.phase===3?[.78,.34,.18]:[.48,.34,.23];
+  D('torso',e.x,e.y+4.1,e.z,4.8,6.1,3.8,c,7,0,.08*Math.sin(time));
+  D('head',e.x,e.y+7.6,e.z-1.1,2.5,2.4,2.4,c,7);
+  D('plate',e.x,e.y+5.4,e.z-1.95,4.1,2.8,.35,armor,3,.8,0,time*.2,0);
+  for(let side of [-1,1]){
+    D('limb',e.x+side*2.25,e.y+2.1+gait,e.z,.95,4.2,1.1,c,7,0,0,0,side*.1);
+    D('limb',e.x+side*1.7,e.y+8.1,e.z-1.6,.38,2.3,.38,gold,3,.9,0,0,side*.32);
+    D('sphere',e.x+side*.68,e.y+7.75,e.z-3.15,.28,.28,.2,cr,0,1.8);
+  }
+  for(let i=0;i<7;i++){const a=i*PI/3;D('crystal',e.x+Math.cos(a)*2.5,e.y+5.2+Math.sin(a)*.7,e.z+Math.sin(a)*2.1,.42,1.8,.42,e.phase===3?gold:cr,3,1.1,0,time*.4,a);}
+}
+humanoid=function(...args){if(args[9]?.walkingHorizon)v013DrawBoss(args[9]);else v013BaseHumanoid(...args);if(args.length===5)v013DrawWorld();};
+const v013BaseDrawCreature=drawCreature;
+drawCreature=function(e){if(e.walkingHorizon){v013DrawBoss(e);return;}v013BaseDrawCreature(e);};
+const v013BaseHit=hit;
+hit=function(e,dmg,source='physical'){v013BaseHit(e,dmg,source);if(e.walkingHorizon&&e.hp<=0&&!v013.bossDefeated){v013.bossDefeated=true;v013Cinematic('THE HORIZON FALLS','The desert releases its oldest secret.');say('THE WALKING HORIZON · Defeated. Return to the vault.');save();}};
+const v013BaseBreakProp=breakProp;
+breakProp=function(p,dmg){const broken=v013BaseBreakProp(p,dmg);if(broken&&p.support&&p.group==='crown-bridge'){for(const q of streetProps)if(q.support&&q.group===p.group&&q.hp>0){v013BaseBreakProp(q,999);}shock(p.x,p.y,p.z,gold,10);v013Cinematic('THE BRIDGE GIVES WAY','Structural supports have failed. The crossing collapses.');}return broken;};
+const v013BaseInteract=interact;
+interact=function(){if(v013Interact())return;v013BaseInteract();};
+const v013BaseKeyAction=keyAction;
+keyAction=function(k){
+  if(k==='KeyO'&&playing){
+    if(!v013.skyshipBuilt){say('No skyship available. Recover the archive and construct one at the vault.');return;}
+    if(v013.flying){if(v013.ship.y>13){say('Descend before disembarking.');return;}v013.flying=false;P.y=0;P.ground=true;P.vy=0;say('Skyship disembarked.');save();return;}
+    if(dist(P,v013.ship)<10&&P.y<7){v013.flying=true;P.y=v013.ship.y;P.ground=false;v013Cinematic('ABOVE THE ASHEN EXPANSE','The wind carries you toward the Crown of Clouds.');say('SKYSHIP PILOTING · WASD steer · SPACE climb · C descend · O exit');return;}
+    say('Approach the skyship at the horizon vault to board.');return;
+  }
+  v013BaseKeyAction(k);
+};
+const v013BaseSave=save;
+save=function(){
+  v013BaseSave();
+  try{const s=JSON.parse(localStorage.getItem('rend-save-v1')||'{}');s.v013={bossSpawned:v013.bossSpawned,bossDefeated:v013.bossDefeated,recruited:v013.recruited,convoy:v013.convoy,skyshipBuilt:v013.skyshipBuilt,ship:v013.ship,crownVisited:v013.crownVisited,cloudNodes:v013.cloudNodes.map(n=>n.active)};localStorage.setItem('rend-save-v1',JSON.stringify(s));}catch{}
+};
+const v013BaseLoad=load;
+load=function(){
+  const ok=v013BaseLoad();
+  try{
+    const s=JSON.parse(localStorage.getItem('rend-save-v1')||'{}'),v=s.v013||{};
+    v013.bossSpawned=!!v.bossSpawned;v013.bossDefeated=!!v.bossDefeated;
+    v013.recruited=Array.isArray(v.recruited)?v.recruited.filter(id=>v013Companions.some(c=>c.id===id)):[];
+    v013.convoy={...v013.convoy,...(v.convoy||{})};v013.skyshipBuilt=!!v.skyshipBuilt;
+    v013.ship={...v013.ship,...(v.ship||{})};v013.crownVisited=!!v.crownVisited;
+    v013.cloudNodes.forEach((n,i)=>n.active=!!v.cloudNodes?.[i]);
+    if(v013.crownVisited)v013AddStructures();
+    if(v013.bossSpawned&&!enemies.some(e=>e.walkingHorizon)){const e=spawn(0,358,true,false,'glasshorn');e.walkingHorizon=true;e.duneGuard=true;e.hp=e.max=v013.bossDefeated?0:680;}
+    return ok;
+  }catch{return ok;}
+};
+
+
+const v013BaseResetGame=resetGame;
+resetGame=function(){
+  v013BaseResetGame();
+  v013.bossSpawned=false;v013.bossDefeated=false;v013.recruited=[];
+  v013.convoy={started:false,done:false,x:0,z:260,hp:100,clock:0};
+  v013.skyshipBuilt=false;v013.flying=false;v013.ship={x:0,y:3,z:350};v013.crownVisited=false;
+  v013.cloudNodes.forEach(n=>n.active=false);v013.structuresAdded=false;
+  for(let i=streetProps.length-1;i>=0;i--)if(streetProps[i].support&&streetProps[i].group==='crown-bridge')streetProps.splice(i,1);
+  for(const c of v013Companions){c.x=c.id==='mira'?-4:c.id==='rook'?4:-5;c.z=c.id==='mira'?122:c.id==='rook'?251:254;c.y=0;c.attack=0;}
+  v013.cinematic.time=0;if(v013CinematicNode)v013CinematicNode.style.opacity='0';
+  save();
+};
+render=function(dt){
+  v013BaseRender(dt);
+  if(v013.flying){
+    $('objective').textContent='THE CROWN OF CLOUDS · '+v013.cloudNodes.filter(n=>n.active).length+'/3 cloud memories recovered.';
+    $('distance').textContent='FLIGHT · '+Math.round(v013.ship.y)+' m altitude';
+    $('status').textContent='SKYSHIP · '+(P.y>35?'HIGH WIND':'STABLE FLIGHT')+' · '+weavePatterns[weaveIndex].name;
+  }else if(v013.convoy.started){
+    $('objective').textContent='CONVOY ESCORT · '+Math.round(v013.convoy.hp)+'% integrity · Reach the horizon vault.';
+  }else if(v013.bossSpawned&&!v013.bossDefeated){
+    $('objective').textContent='THE WALKING HORIZON · Survive its ground ruptures and break its armour.';
+  }
+};
+
 </script></body></html>
