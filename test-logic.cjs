@@ -1,16 +1,19 @@
 const fs=require('node:fs');
 
-function verify(source){
-const elements=new Map(),noop=()=>{};let staticUploads=0;
-const gl=new Proxy({STATIC_DRAW:35044,DYNAMIC_DRAW:35048,bufferData:(_target,_data,usage)=>{if(usage===35044)staticUploads++},getShaderParameter:()=>true,getProgramParameter:()=>true,createBuffer:()=>({}),createVertexArray:()=>({}),createShader:()=>({}),createProgram:()=>({}),getUniformLocation:()=>({})},{get:(o,k)=>k in o?o[k]:noop});
+function verify(source,mode='fallback'){
+const elements=new Map(),noop=()=>{};let staticUploads=0,framebufferChecks=0;
+const gl=new Proxy({FRAMEBUFFER_COMPLETE:mode==='fallback'?undefined:36053,checkFramebufferStatus:()=>{framebufferChecks++;return mode==='broken'?0:36053},getExtension:()=>mode==='hdr'?{}:null,createFramebuffer:()=>({}),createTexture:()=>({}),createRenderbuffer:()=>({}),STATIC_DRAW:35044,DYNAMIC_DRAW:35048,bufferData:(_target,_data,usage)=>{if(usage===35044)staticUploads++},getShaderParameter:()=>true,getProgramParameter:()=>true,createBuffer:()=>({}),createVertexArray:()=>({}),createShader:()=>({}),createProgram:()=>({}),getUniformLocation:()=>({})},{get:(o,k)=>k in o?o[k]:noop});
 const ctx2=new Proxy({},{get:()=>noop});function elem(id){if(!elements.has(id))elements.set(id,{style:{},classList:{toggle:noop},addEventListener:noop,getContext:k=>k==='webgl2'?gl:ctx2,requestPointerLock:noop,value:'',width:0,height:0});return elements.get(id)}
-const store={};const context={console:{log:noop,error:noop,warn:noop},Math,Float32Array,performance:{now:()=>0},document:{querySelector:()=>elem('world'),getElementById:elem,querySelectorAll:()=>[],addEventListener:noop,exitPointerLock:noop},window:{addEventListener:noop},matchMedia:()=>({matches:false}),requestAnimationFrame:noop,localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},innerWidth:1280,innerHeight:720,devicePixelRatio:1,uploadCount:()=>staticUploads};
+const store={};const context={console:{log:noop,error:noop,warn:noop},Math,Float32Array,performance:{now:()=>0},document:{querySelector:()=>elem('world'),getElementById:elem,querySelectorAll:()=>[],addEventListener:noop,exitPointerLock:noop},window:{addEventListener:noop},matchMedia:()=>({matches:false}),requestAnimationFrame:noop,localStorage:{setItem:(k,v)=>store[k]=v,getItem:k=>store[k]},innerWidth:1280,innerHeight:720,devicePixelRatio:1,uploadCount:()=>staticUploads,testMode:mode,framebufferCount:()=>framebufferChecks};
 const code=source.split('<script>')[1].split('</script>')[0];
 const tests=`
 const passed=[];function assert(name,value){if(!value)throw Error('FAIL '+name);passed.push(name);}
 start();render(.016);
 assert('world generated',buildings.length>40 && anchors.length>40 && enemies.length===8);
 const firstUploads=uploadCount();render(.016);assert('static buffers reused',firstUploads>0&&uploadCount()===firstUploads);
+assert('finite light matrix',lightMatrix(0,1,18).length===16&&lightMatrix(0,1,18).every(Number.isFinite));
+assert('four local lights selected',nearLights(0,0,18).length===4&&nearLights(0,0,18).every(l=>l.p.length===4&&l.c.length===3));
+if(testMode==='hdr'||testMode==='ldr'){assert('bloom and shadow targets initialized',fxPipe.scene.w===1280&&fxPipe.a.w===640&&!!shadowPipe);assert('correct HDR capability',fxPipe.hdr===(testMode==='hdr'));const checks=framebufferCount();render(.016);assert('targets cached',framebufferCount()===checks);quality=.72;render(.016);assert('performance target resized',fxPipe.scene.w===921&&prepareShadow()===null);quality=.5;render(.016);assert('low direct renderer',prepareFX(640,360)===null&&prepareShadow()===null);quality=1;render(.016);assert('high target restored',fxPipe.scene.w===1280&&!!prepareShadow());}else{assert('direct rendering fallback',prepareFX(1280,720)===null&&prepareShadow()===null);}
 keys.add('KeyW');update(.1);keys.clear();assert('movement',P.z<18);
 const before=P.stamina;P.ground=true;const beforeZ=P.z;keys.add('KeyW');keyAction('KeyC');keys.clear();assert('dodge costs stamina',dodgeTime>0&&P.stamina===before-20);const hp=P.health;damage(20);assert('dodge invulnerability',P.health===hp);update(.1);assert('dodge moves character',P.z<beforeZ);assert('dodge cooldown',!dodge());for(let i=0;i<16;i++)update(.05);assert('dodge ends',dodgeTime===0);damage(10);assert('damage resumes',P.health===hp-10);
 
@@ -35,4 +38,4 @@ return passed;
 return new Function(...Object.keys(context),code+'\n'+tests)(...Object.values(context));
 }
 
-const checks=verify(fs.readFileSync(require('node:path').join(__dirname,'index.html'),'utf8'));for(const name of checks)console.log('PASS '+name);console.log(checks.length+' mock-WebGL logic checks passed.');
+const source=fs.readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');let count=0;for(const mode of ['fallback','broken','ldr','hdr']){const checks=verify(source,mode);for(const name of checks)console.log('PASS ['+mode+'] '+name);count+=checks.length;}console.log(count+' mock-WebGL checks passed across four capability modes.');
