@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.8
+# REND: The Unwritten World — Prototype 0.9
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -99,3 +99,13 @@ Limitations: the new creature models use procedural geometry, not skinned skelet
 - 354 simulated assertions pass across four capability modes (shared checks repeated per mode). v0.7 workflow #20 passed both logic and Chromium rendering; v0.8 browser verification is still pending.
 
 Limitations: material detail is procedural shader work, not hand-painted textures or physically based asset scans. The modular Weave system uses four curated patterns rather than a fully composable spell grammar. Skeletal animation, expanded Myth-Forge choices, large-scale destruction and new world regions remain unfinished. Existing saves remain compatible.
+
+
+## v0.9 — Myth-Forge, Lost Crossing and faction influence
+- At the Myth-Forge press **K** to select a recipe and **E** to craft or equip it. Oathbreaker (2 Essences) boosts weapons; Swift Predator (3) reduces stamina costs; Defiance (4) grants 35% extra damage against elite enemies; Last Breath (3) reduces damage taken at or below 35 health by 35%. One enchantment is active at a time; owned enchantments can be re-equipped for free. Old Oathbreaker saves migrate automatically.
+- The Lost Crossing: travel south from the starting plaza to the elevated skyway at z=39 using the Spindle tether. Activate Sight and cast Manifest/Memory near the first platform to reconstruct the 10-metre crossing. Walk across to recover 3 Essences and 8 reserve rounds. Bridge and cache persist in saves.
+- Faction supply post at x=-4, z=30: **L** selects one of five factions, **E** supplies two Essences in exchange for eight reserve rounds, reputation and district influence. The post changes color to reflect the leading faction. This is a local influence prototype, not autonomous warfare or territory capture.
+- The Unfallen now enters an enraged second phase below half health, with faster regular attacks and a telegraphed area slam that can be avoided or interrupted.
+- 462 simulated assertions pass across four graphics capability modes. The previous v0.8 GitHub Actions run #23 succeeded. The expanded Chromium test now exercises crafting, faction support, reconstruction, traversal and saved state; v0.9 CI results remain pending.
+
+Limitations: the enchantments use a shared Essence currency rather than individually collected conceptual ingredients. The bridge is a persistent authored reconstruction, not arbitrary mesh reconstruction. No new biome, skeletal rigging, full building collapse or autonomous faction war yet. Existing save format and offline WebGL implementation retained.
