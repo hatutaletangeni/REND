@@ -98,7 +98,8 @@ const path=require('node:path');
     return {companion:v013.recruited[0],convoy:v013.convoy.done,boss:v013.bossDefeated,skyship:v013.skyshipBuilt,crown:v013.cloudNodes.filter(n=>n.active).length,collapsed:streetProps.filter(p=>p.support&&p.hp<=0).length};
   });
   console.log('Real-browser v0.13:',JSON.stringify(v013));
-\n  if(errors.length)throw Error(errors.join('; '));
+
+  if(errors.length)throw Error(errors.join('; '));
 
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
