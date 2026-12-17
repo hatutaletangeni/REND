@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.9
+# REND: The Unwritten World — Prototype 0.10
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -109,3 +109,13 @@ Limitations: material detail is procedural shader work, not hand-painted texture
 - 462 simulated assertions pass across four graphics capability modes. The previous v0.8 GitHub Actions run #23 succeeded. The expanded Chromium test now exercises crafting, faction support, reconstruction, traversal and saved state; v0.9 CI results remain pending.
 
 Limitations: the enchantments use a shared Essence currency rather than individually collected conceptual ingredients. The bridge is a persistent authored reconstruction, not arbitrary mesh reconstruction. No new biome, skeletal rigging, full building collapse or autonomous faction war yet. Existing save format and offline WebGL implementation retained.
+
+
+## v0.10 — Verdant Cathedral and regional faction activity
+- Walk south beyond z=103 from the Neon Necropolis to enter a contiguous crystalline forest, with deterministic trees, roots, foliage, shrine lighting, physical trunk collision and a sanctuary at Rootgate (x=0, z=122). The playable southern boundary now extends to z=228.
+- The Roots Remember: use V to activate Aether-Sight, then E at three living-memory shrines. Defeat the Heart Guardian near the southern Heart, then commune with the Heart to earn six Essences and sixteen reserve rounds. This is independent of the original city quest. Forest discoveries and defeated forest enemies persist.
+- Once the forest is visited, five patrols and five supply convoys simulate at half-second intervals during active gameplay, even while the player returns to the city. Rival patrols exchange damage, respawn after defeat, and can capture three territorial points after uncontested occupation. Convoy deliveries and battles redistribute faction influence. Territory beacons display their owner's color.
+- At Rootgate, L selects a faction and U accepts a supply contract. Follow the gold destination marker and press U near the destination to deliver cargo; receive three Essences, twelve reserve rounds and 25 reputation. Each faction contract is one-time. Contract, patrol, convoy and territory state persists.
+- 566 simulated assertions pass across four rendering modes; previous v0.9 workflow #29 passed both logic and Chromium browser jobs. Expanded browser checks now exercise forest entry, contracts, memory shrines and forest rendering, with city and forest screenshot artifacts. Latest v0.10 browser result pending.
+
+Limitations: forest terrain is largely flat with procedural vegetation, not a finished biome with authored assets. The guardian is an elite Glasshorn, not the full Mother of Roots boss. Faction NPCs fight one another but cannot yet be attacked or recruited by the player; convoys follow fixed routes and the simulation runs only during gameplay. No new weapon classes, full cinematic campaign, skeletal rigs or large-scale structural collapse in this update. Original save key remains supported.
