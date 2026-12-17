@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.11
+# REND: The Unwritten World — Prototype 0.12
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -128,3 +128,13 @@ Limitations: forest terrain is largely flat with procedural vegetation, not a fi
 - 658 simulated assertions passed across four rendering modes, including the new terrain, boss, faction target selection, retaliation and save tests. v0.10 workflow #37 passed. The expanded Chromium suite includes Mother of Roots and faction combat checks and a boss screenshot artifact; latest v0.11 result pending.
 
 Limitations: stream is a stylized animated surface, not fluid simulation; no swimming, waterfall or hydraulic erosion. Terrain height support uses an analytic surface approximated by the rendered mesh. Faction combat is opt-in, with simple pursuit/retaliation and no full convoy escort, recruitment or formations. The Mother uses procedural articulated geometry, not a skinned authored rig. Ashen Expanse, merchants, additional weapon classes and cinematic campaign expansion are still pending.
+
+
+## v0.12 — Ashen Expanse and sanctuary trading
+- Travel south beyond z=238 to the contiguous Ashen Expanse; southern movement bounds now extend to z=362. A separate triangulated dune heightfield, rock obstacles, petrified vegetation, warm atmospheric fog, obelisks and a vault provide the new region. The main valley remains level.
+- Sandstorms cycle every 80 seconds of active desert time, reducing speed by up to 22%, draining stamina and suppressing recovery at full intensity. Exhaustion causes damage. The Ashen Outpost shelters players within eight units.
+- The Broken Horizon: read both obelisks with Aether-Sight and E, defeat the elite vault guardian, then interact with the skyship archive for six Essences and twenty reserve rounds. Quest and enemy defeat state persists independently of previous regions.
+- At Rootgate or Ashen Outpost, M cycles goods and N purchases/equips. Gravhammer and Threadbow cost five Essences each; ammunition (16 reserve rounds) costs one, restoration tonic costs two. Weapons are permanent purchases. Select using 1–4 or cycle with T. Gravhammer is a slow area melee attack with stagger; Threadbow is a long-range Aether attack using the shared ammunition pool. Existing weapons and enchantments remain compatible.
+- 754 simulated assertions passed across four graphics capability configurations. v0.11 workflow #43 passed both logic and Chromium tests. New browser tests exercise desert entry, weapon purchases, echo discoveries and sandstorm rendering, with an additional screenshot artifact.
+
+Limitations: desert terrain and assets are procedural, sandstorm visuals are particles rather than volumetric weather, and the vault guardian is an elite existing creature, not the full Walking Horizon boss. The traders are interaction points rather than animated merchant NPCs. Bow uses hitscan and shared ammo, not ballistic projectiles. Convoy escorts, companions, waterfalls, cinematic campaign and structural destruction remain pending. Latest v0.12 browser workflow is not yet confirmed.
