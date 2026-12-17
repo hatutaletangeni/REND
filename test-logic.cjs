@@ -187,7 +187,7 @@ P.essence=3;merchantChoice=2;let rounds=P.reserve;assert('merchant ammunition pu
 merchantChoice=3;P.health=45;P.sick=50;assert('merchant tonic restores vitality',buyMerchant()&&P.health===95&&P.sick===15&&P.essence===0);
 P.x=0;P.z=270;P.y=0;camYaw=0;P.sick=0;P.stamina=100;let target=spawn(0,266,false,false,'gutterling');target.hp=target.max=100;shotCooldown=0;selectWeapon(3);attack();assert('Gravhammer deals damage and staggers',target.hp===54&&target.stagger>=1&&P.stamina===80);
 shotCooldown=0;selectWeapon(4);P.stamina=100;P.ammo=8;target.hp=100;target.stagger=0;attack();assert('Threadbow uses ammo and Aether damage',target.hp===62&&P.ammo===7&&P.stamina===90);
-enemies.pop();desert.clock=55;P.stamina=100;P.z=270;tickDesert(1);assert('sandstorm drains stamina',desert.storm===1&&P.stamina===91);
+enemies.pop();desert.clock=55;P.stamina=100;P.z=270;tickDesert(1);assert('sandstorm drains stamina',desert.storm===1&&P.stamina===91);P.stamina=100;update(.05);assert('storm drain survives normal stamina update',P.stamina<100);
 P.z=desert.camp.z;P.stamina=100;tickDesert(1);assert('outpost shelters from sandstorm',P.stamina===100);
 desert.clock=0;desert.storm=0;P.sight=false;P.x=desert.obelisks[0].x;P.z=desert.obelisks[0].z;P.y=0;assert('horizon echo requires Sight',desertInteract()&&desert.stage===0);
 P.sight=true;for(let n of desert.obelisks){P.x=n.x;P.z=n.z;assert('read horizon echo',desertInteract()&&n.active);}
