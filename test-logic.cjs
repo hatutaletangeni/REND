@@ -172,6 +172,32 @@ let oldZ=enemyConvoy.z;tickWar(.5);assert('disabled convoy stops delivering',ene
 save();allegiance=-1;warKills=0;interceptions=0;load();assert('combat allegiance and interception state persists',allegiance===3&&warKills===kills+1&&interceptions===oldIntercept+1&&convoys[1].disabled>0);
 P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;factionChoice=3;assert('player can return to neutral',chooseAllegiance()&&allegiance===-1);
 resetGame();assert('new expedition resets faction combat',allegiance===-1&&warKills===0&&interceptions===0);
+{
+start();assert('desert terrain mesh registered',meshes.desertTerrain.count>40000&&stat.desertTerrain.length===16);
+assert('dune height matches collision ground',desertElevation(75,300)>2&&floorY(75,300,0)===desertElevation(75,300));
+P.x=0;P.z=235;P.y=0;P.vy=0;P.ground=true;camYaw=Math.PI;keys.clear();keys.add('KeyW');for(let i=0;i<45;i++)update(.025);keys.clear();
+assert('seamless Ashen Expanse entry',desert.visited&&forest.visited&&P.z>238&&enemies.length===15);
+enterDesert();assert('desert encounter spawns once',enemies.length===15);
+P.x=desert.camp.x;P.z=desert.camp.z;P.y=0;P.essence=10;P.stamina=100;P.health=100;P.sick=0;
+assert('locked weapon cannot be selected',!selectWeapon(3)&&P.weapon===1);
+merchantChoice=0;assert('buy Gravhammer',buyMerchant()&&weaponOwned.includes(3)&&P.weapon===3&&P.essence===5);
+assert('re-equip purchased weapon without payment',buyMerchant()&&P.essence===5);
+merchantChoice=1;assert('buy Threadbow',buyMerchant()&&weaponOwned.includes(4)&&P.weapon===4&&P.essence===0);
+P.essence=3;merchantChoice=2;let rounds=P.reserve;assert('merchant ammunition purchase',buyMerchant()&&P.reserve===rounds+16&&P.essence===2);
+merchantChoice=3;P.health=45;P.sick=50;assert('merchant tonic restores vitality',buyMerchant()&&P.health===95&&P.sick===15&&P.essence===0);
+P.x=0;P.z=270;P.y=0;camYaw=0;P.sick=0;P.stamina=100;let target=spawn(0,266,false,false,'gutterling');target.hp=target.max=100;shotCooldown=0;selectWeapon(3);attack();assert('Gravhammer deals damage and staggers',target.hp===54&&target.stagger>=1&&P.stamina===80);
+shotCooldown=0;selectWeapon(4);P.stamina=100;P.ammo=8;target.hp=100;target.stagger=0;attack();assert('Threadbow uses ammo and Aether damage',target.hp===62&&P.ammo===7&&P.stamina===90);
+enemies.pop();desert.clock=55;P.stamina=100;P.z=270;tickDesert(1);assert('sandstorm drains stamina',desert.storm===1&&P.stamina===91);
+P.z=desert.camp.z;P.stamina=100;tickDesert(1);assert('outpost shelters from sandstorm',P.stamina===100);
+desert.clock=0;desert.storm=0;P.sight=false;P.x=desert.obelisks[0].x;P.z=desert.obelisks[0].z;P.y=0;assert('horizon echo requires Sight',desertInteract()&&desert.stage===0);
+P.sight=true;for(let n of desert.obelisks){P.x=n.x;P.z=n.z;assert('read horizon echo',desertInteract()&&n.active);}
+assert('both horizon echoes recorded',desert.stage===2);
+P.x=desert.vault.x;P.z=desert.vault.z;assert('vault requires living guardian defeated',desertInteract()&&desert.stage===2);
+hit(enemies.find(e=>e.duneGuard),500,'aether');let oldEss=P.essence;assert('archive quest completes and rewards once',desertInteract()&&desert.stage===3&&P.essence===oldEss+6);desertInteract();assert('archive reward not duplicated',P.essence===oldEss+6);
+save();desert.stage=0;weaponOwned=[1,2];load();assert('desert and weapon progression persists',desert.stage===3&&desert.obelisks.every(n=>n.active)&&enemies.find(e=>e.duneGuard).hp===0&&weaponOwned.length===4&&P.weapon===4);
+render(.016);resetGame();assert('new expedition resets desert and weapons',!desert.visited&&desert.stage===0&&weaponOwned.length===2&&P.weapon===1&&enemies.length===8);
+}
+
 
 
 
