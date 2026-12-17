@@ -21,5 +21,22 @@ const path=require('node:path');
   if(!result[0].post||!result[0].shadow||!result[1].post||result[1].shadow||result[2].post||result[2].shadow)throw Error('Unexpected graphics preset behavior');
   await page.evaluate(()=>{document.getElementById('overlay').style.display='none';render(.016);});
   await page.screenshot({path:'rend-smoke.png'});
+  const gameplay=await page.evaluate(()=>{
+    resetGame();start();quality=.72;P.x=forge.x;P.z=forge.z;P.y=0;P.essence=6;forgeChoice=1;
+    if(!forgeSelected()||activeEssence!=='swift')throw Error('Forge selection failed');
+    P.x=factionPost.x;P.z=factionPost.z;P.y=0;factionChoice=3;
+    if(!supportFaction()||factionLeader()!==3)throw Error('Faction supply failed');
+    P.x=bridgeNode.x;P.z=bridgeNode.z;P.y=bridgeNode.y;P.vy=0;P.ground=true;P.sight=true;P.sick=0;weaveIndex=2;
+    if(!castPattern()||!bridge.active)throw Error('Bridge reconstruction failed');
+    camYaw=Math.PI;keys.clear();keys.add('KeyW');for(let i=0;i<Math.ceil((bridgeCache.z-bridgeNode.z)/(5.7*.025));i++)update(.025);keys.clear();
+    if(P.z<bridgeCache.z-1||Math.abs(P.y-bridge.y)>.15)throw Error('Bridge traversal failed');
+    update(.01);interact();if(!bridge.rewarded)throw Error('Bridge reward failed');
+    save();bridge.active=false;load();if(!bridge.active||!bridge.rewarded||activeEssence!=='swift')throw Error('Save state failed');
+    render(.016);gl.finish();if(gl.getError()!==gl.NO_ERROR)throw Error('GL error in reconstructed world');
+    return {bridge:bridge.active,reward:bridge.rewarded,essence:activeEssence,faction:factions[factionLeader()].name};
+  });
+  console.log('Real-browser gameplay:',JSON.stringify(gameplay));
+  if(errors.length)throw Error(errors.join('; '));
+
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
