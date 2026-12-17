@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.5
+# REND: The Unwritten World — Prototype 0.6
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -69,3 +69,13 @@ Actual shader compilation and rendered frame quality are still pending verificat
 - CI runner pinned to Ubuntu 24.04 after the Ubuntu 26.04 Playwright install failure. Browser results remain pending verification.
 
 The new models are procedural prototypes, not authored production-quality characters. Skeletal animation, textured clothing, additional creature species and full interior exploration are still outstanding.
+
+
+## v0.6 — Enterable ruins and urban salvage
+- Three existing towers now have enterable ground-floor interiors (Memory Clinic, Transit Archive and Relay Workshop), furnished with terminals, shelving and lighting. Enter through the illuminated south-facing doorway; recover the memory cache using E.
+- Added abandoned vehicles, destructible crates/barriers, climbing vegetation and denser crystalline growth. Vehicles and intact props block ground movement; destroyed props clear their collision.
+- Melee, ranged attacks (when not targeting an enemy) and Sever Weaving damage nearby eligible props. Broken props produce bouncing debris and salvage loot. Destruction and collected interior caches persist in the original save format via optional fields.
+- Added expanding magical shockwaves and transient effect lights; refined coat panels. Effects have bounded particle/debris counts.
+- 218 simulated assertions pass across the four rendering capability modes. Previous v0.5 GitHub Actions run #13 passed both logic and actual Chromium WebGL smoke tests after the runner fix.
+
+Limitations: the new interiors occupy ground floors only; full multi-story interiors, stairs, authored textures, skeletal animation, additional creature species and large-scale structural destruction remain unfinished. Props have simple box collision; furniture is largely decorative. The new v0.6 browser run must still be verified. Existing saves load without requiring new fields.
