@@ -114,6 +114,14 @@ assert('walk over reconstructed bridge',P.z>bridgeCache.z-1&&Math.abs(P.y-bridge
 let bridgeEss=P.essence;update(.01);interact();assert('bridge salvage rewarded once',bridge.rewarded&&P.essence===bridgeEss+3);update(.01);interact();assert('bridge salvage cannot duplicate',P.essence===bridgeEss+3);
 save();bridge.active=false;bridge.rewarded=false;ownedEssences=[];activeEssence='';factionStanding=[0,0,0,0,0];factionInfluence=[20,20,20,20,20];load();assert('v0.9 state persists',bridge.active&&bridge.rewarded&&ownedEssences.length===4&&activeEssence==='vigil'&&factionStanding[3]===40&&factionLeader()===3);
 resetGame();assert('new expedition resets v0.9 state',!bridge.active&&!bridge.rewarded&&!ownedEssences.length&&activeEssence===''&&factionStanding.every(v=>v===0));
+start();P.x=0;P.z=18;P.y=0;P.health=100;P.shield=0;const boss=spawn(0,14,true);hit(boss,91);assert('Unfallen enters second phase below half health',boss.enraged&&boss.hp===89&&boss.cd>0);
+boss.cd=0;update(.01);assert('enraged boss telegraphs area slam',boss.slam&&boss.windup>1);
+boss.windup=0;P.z=22;assert('slam misses outside radius',resolveStrike(boss)==='miss'&&P.health===100);
+P.z=18;boss.slam=true;dodgeTime=.2;assert('slam can be dodged',resolveStrike(boss)==='dodge'&&P.health===100);
+dodgeTime=0;boss.slam=true;assert('slam damages within radius',resolveStrike(boss)==='slam'&&P.health===76);
+boss.slam=true;boss.windup=.8;boss.stagger=1;update(.01);assert('stagger interrupts boss slam',!boss.slam&&boss.windup===0);
+enemies.pop();resetGame();
+
 
 
 
