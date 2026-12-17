@@ -60,6 +60,19 @@ const path=require('node:path');
   });
   console.log('Real-browser conflict:',JSON.stringify(conflict));
   await page.screenshot({path:'rend-mother.png'});
+  const expanse=await page.evaluate(()=>{
+    resetGame();start();P.x=0;P.z=235;P.y=0;P.vy=0;P.ground=true;camYaw=Math.PI;keys.clear();keys.add('KeyW');for(let i=0;i<45;i++)update(.025);keys.clear();
+    if(!desert.visited||enemies.length!==15)throw Error('Desert entry failed');
+    P.x=0;P.z=251;P.y=0;P.essence=10;merchantChoice=0;if(!buyMerchant())throw Error('Gravhammer purchase failed');merchantChoice=1;if(!buyMerchant())throw Error('Threadbow purchase failed');
+    P.sight=true;for(let n of desert.obelisks){P.x=n.x;P.z=n.z;desertInteract();}
+    if(desert.stage!==2||weaponOwned.length!==4)throw Error('Desert progression failed');
+    P.x=0;P.z=301;P.y=0;desert.clock=55;tickDesert(.01);camYaw=Math.PI;eye=[0,4,294];render(.016);gl.finish();
+    if(gl.getError()!==gl.NO_ERROR)throw Error('GL error in Ashen Expanse');
+    return {weapons:weaponOwned,echoes:desert.stage,storm:desert.storm};
+  });
+  console.log('Real-browser expanse:',JSON.stringify(expanse));
+  await page.screenshot({path:'rend-desert.png'});
+
 
 
   if(errors.length)throw Error(errors.join('; '));
