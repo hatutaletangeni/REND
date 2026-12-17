@@ -154,4 +154,13 @@ The v0.13 development branch introduces the next campaign layer while retaining 
 - **Animation pass:** companion locomotion, boss gait, convoy wheels and skyship hover / flight effects are animated procedurally.
 - **Structural destruction:** Crown bridge supports are destructible; breaking one triggers a connected support collapse with debris and a cinematic warning.
 
+### Accessing the new content
+
+1. Travel through the Ashen Expanse and activate both horizon obelisks with Aether-Sight. The Walking Horizon appears after the second echo.
+2. Defeat the boss, return to the horizon vault and interact to recover the skyship archive. Interact again at the vault to construct the ship.
+3. Recruit companions by approaching Mira at the Verdant Cathedral camp, or Rook and Sable at the Ashen Outpost, then press E. Each recruit costs two Essences.
+4. Start the convoy escort by approaching the marked carriage north of the Ashen Outpost and pressing E. Clear nearby threats while it moves toward the vault.
+5. Board the completed skyship with O. Fly above the desert to discover the Crown of Clouds, then approach each glowing memory beacon and press E.
+6. Attack the Crown bridge's marked supports to test the structural collapse system.
+
 The v0.13 branch is an incremental gameplay prototype. Character and vehicle meshes remain procedural, the skyship flight model is intentionally arcade-like, the Crown is a first-pass floating region, and the convoy is a lightweight escort simulation rather than a full traffic / faction simulation. Actual device playtesting and browser rendering validation are still required. Existing v0.12 saves remain readable; v0.13 progression is stored in an optional nested save field.
