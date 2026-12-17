@@ -142,7 +142,12 @@ assert('regional influence conserved',factionInfluence.reduce((a,b)=>a+b,0)===10
 const territory=territories[0];territory.owner=3;territory.challenger=0;territory.progress=7;for(let p of patrols){p.hp=0;p.respawn=10;}p0.hp=100;p0.x=0;p0.z=territory.z;p0.cd=1;tickWar(.5);assert('uncontested patrol captures territory',territory.owner===0);
 save();let eventsSaved=warEvents;forest.stage=0;forest.visited=false;resetWar();load();assert('forest quest and defeated guardian persist',forest.stage===4&&forest.visited&&enemies.length===12&&enemies.find(e=>e.guardian).hp===0);
 assert('patrol convoy and territory state persists',warEvents===eventsSaved&&territories[0].owner===0&&convoys[0].deliveries===deliveries+1);
-render(.016);resetGame();assert('new expedition resets forest and regional simulation',!forest.visited&&forest.stage===0&&enemies.length===8&&warEvents===0&&territories[0].owner===3);
+P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;factionChoice=4;assert('forest contract accepted',supplyContract()&&contract.faction===4);
+assert('cannot deliver at origin',!supplyContract());save();contract=null;load();assert('active contract survives reload',contract?.faction===4);
+const delivery=territories[contract.target];P.x=delivery.x;P.z=delivery.z;P.y=0;let oldEss=P.essence,oldStanding=factionStanding[4];assert('contract delivery grants reward and standing',supplyContract()&&contract===null&&contractDone[4]&&P.essence===oldEss+3&&factionStanding[4]===oldStanding+25);
+P.x=forest.camp.x;P.z=forest.camp.z;assert('completed faction contract cannot repeat',!supplyContract());
+save();contractDone[4]=false;load();assert('completed contract persists',contractDone[4]);
+render(.016);resetGame();assert('new expedition resets forest and regional simulation',!forest.visited&&forest.stage===0&&enemies.length===8&&warEvents===0&&territories[0].owner===3);assert('new expedition resets contract history',!contract&&contractDone.every(v=>!v));
 
 
 
