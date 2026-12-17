@@ -73,6 +73,25 @@ save();glass.hp=glass.max;room.upperCache.taken=false;load();assert('upper archi
 assert('three creature species in city',Object.keys(creatureStats).every(k=>enemies.some(e=>e.species===k)));
 for(let species of Object.keys(creatureStats)){const actor=enemies.find(e=>e.species===species);assert(species+' unique health and attack stats',actor.max===creatureStats[species].hp&&creatureStats[species].damage>0);for(let k in dyn)dyn[k].length=0;drawCreature(actor);assert(species+' model has articulated geometry',dyn.torso.length>0&&dyn.limb.length>=16&&dyn.head.length>0);}
 render(.016);resetGame();assert('new expedition restores upper floor objects',!room.upperCache.taken&&glass.hp===glass.max);
+start();P.x=0;P.z=18;P.y=0;P.sick=0;weaveIndex=0;modCooldown=0;
+const bound=spawn(0,14);bound.windup=.4;
+assert('bind cancels attack and immobilizes enemy',castPattern()&&bound.windup===0&&bound.stagger>=2&&P.sick===16);
+assert('modular Weave cooldown prevents spam',!castPattern()&&P.sick===16);
+modCooldown=0;weaveIndex=1;const oldDist=dist(P,bound);assert('invert repels enemy',castPattern()&&dist(P,bound)>oldDist+1&&P.sick===35);
+enemies.pop();modCooldown=0;P.sick=0;weaveIndex=2;P.sight=false;
+const node=memoryNodes[0];P.x=node.x;P.z=node.z;P.y=node.y;
+assert('manifest requires Sight',!castPattern()&&!node.active&&P.sick===0);
+P.sight=true;let rewardStart=P.essence;
+for(let n of memoryNodes){P.x=n.x;P.z=n.z;P.y=n.y;modCooldown=0;assert('manifest '+n.id,castPattern()&&n.active);}
+assert('three memories grant single reward',echoReward&&P.essence===rewardStart+5&&P.sick===36);
+modCooldown=0;assert('cannot reclaim resonance reward',!castPattern()&&P.essence===rewardStart+5);
+save();memoryNodes.forEach(n=>n.active=false);echoReward=false;weaveIndex=0;load();assert('resonance puzzle and selection persist',memoryNodes.every(n=>n.active)&&echoReward&&weaveIndex===2);
+const garg=spawn(0,16,false,false,'gargoyle');let gh=garg.hp;hit(garg,20);assert('gargoyle idle armor reduces damage',Math.abs(garg.hp-(gh-11))<.001);gh=garg.hp;hit(garg,20,'aether');assert('Aether bypasses gargoyle armor',garg.hp===gh-20);gh=garg.hp;garg.stagger=1;hit(garg,10);assert('stagger exposes gargoyle',garg.hp===gh-10);enemies.pop();
+P.x=0;P.z=18;P.y=0;P.sick=0;const horn=spawn(0,13,false,false,'glasshorn');update(.01);assert('glasshorn telegraphs charge target',horn.windup>0&&horn.charge?.z===18);horn.stagger=1;update(.01);assert('stagger interrupts charge',!horn.charge&&horn.windup===0);enemies.pop();
+const gut=spawn(0,16,false,false,'gutterling');gut.hp=5;gut.cd=.5;const gutDist=dist(P,gut);update(.05);assert('wounded gutterling retreats during recovery',dist(P,gut)>gutDist);enemies.pop();
+P.sick=95;modCooldown=0;weaveIndex=0;assert('modular overload prevented',!castPattern()&&P.sick===95);
+resetGame();assert('new expedition resets resonance puzzle',memoryNodes.every(n=>!n.active)&&!echoReward&&weaveIndex===0);
+
 
 
 return passed;
