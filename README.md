@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.2
+# REND: The Unwritten World — Prototype 0.3
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -36,3 +36,14 @@ Run the included logic tests with `node test-logic.cjs` (Node.js 18+). No depend
 
 ### Known limitations
 GPU shader compilation, interactive visual quality and actual frame rates have not been verified. Dodge is keyboard-only in this version. All graphics remain procedural placeholders; no AAA asset pipeline is implemented. The original v0.1 save key is retained.
+
+
+## v0.3 — Combat and street life
+- Enemy attacks now have visible windups, range checks and recovery windows. Orange rings indicate impending attacks; cyan markers indicate stagger.
+- **B**: timed blade parry, costs 12 stamina; 0.28-second window and 0.65-second cooldown. Face the attacker to stagger them.
+- Melee attacks require stamina and cannot start during a dodge or parry.
+- Articulated procedural arms and legs, idle-aware walking, body bob, sword swing and dodge poses.
+- Added street lamps and crystalline planters without altering the deterministic city layout.
+- 24 mock-WebGL logic checks pass, including attack timing, parry and original quest/save regression.
+
+Real GPU visual validation remains outstanding. Parry and dodge are currently keyboard-only; the art is still procedural, not production-quality models. No bloom or dynamic shadow maps yet.
