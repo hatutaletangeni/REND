@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.1
+# REND: The Unwritten World — Prototype 0.2
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -25,3 +25,14 @@ This is an early prototype with procedural geometry, simple humanoid models, sty
 Next: verify real GPU rendering; improve art, camera, collision and character animation; add dodge/parry and boss myth mechanics; expand modular weaving and interior exploration; then move to a production engine if pursuing the full AAA vision.
 
 Run the included logic tests with `node test-logic.cjs` (Node.js 18+). No dependencies required.
+
+
+## v0.2 — Neon Necropolis graphics and combat update
+- Added façade trim, rooftop details, weathered materials, improved ground shading, atmospheric fog and a layered Rend sky.
+- Separate static mesh buffers avoid re-uploading the city's geometry every frame.
+- Added layered armor and split coat panels to Kaelen's procedural model.
+- **C**: directional ground dodge (hold WASD for direction; defaults backward), costs 20 stamina, with a short invulnerability window and cooldown.
+- 16 mock-WebGL regression checks cover the original quest, saving/loading, dodge and static rendering cache.
+
+### Known limitations
+GPU shader compilation, interactive visual quality and actual frame rates have not been verified. Dodge is keyboard-only in this version. All graphics remain procedural placeholders; no AAA asset pipeline is implemented. The original v0.1 save key is retained.
