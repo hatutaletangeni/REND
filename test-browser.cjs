@@ -75,7 +75,30 @@ const path=require('node:path');
 
 
 
-  if(errors.length)throw Error(errors.join('; '));
+
+  const v013=await page.evaluate(()=>{
+    resetGame();start();P.x=4;P.z=251;P.y=0;P.essence=10;
+    if(!v013Interact()||!v013.recruited.includes('rook'))throw Error('Companion recruitment failed');
+    P.x=0;P.z=260;if(!v013Interact()||!v013.convoy.started)throw Error('Convoy start failed');
+    enemies.forEach(e=>e.hp=0);v013.convoy.z=343;v013ConvoyTick(1);
+    if(!v013.convoy.done)throw Error('Convoy completion failed');
+    desert.stage=2;v013SpawnBoss();const boss=enemies.find(e=>e.walkingHorizon);
+    if(!boss||boss.hp!==680)throw Error('Walking Horizon spawn failed');
+    P.x=0;P.z=348;P.y=0;render(.016);gl.finish();
+    if(gl.getError()!==gl.NO_ERROR)throw Error('GL error rendering Walking Horizon');
+    hit(boss,1000,'aether');if(!v013.bossDefeated)throw Error('Walking Horizon defeat failed');
+    desert.stage=3;P.essence=10;if(!v013Interact()||!v013.skyshipBuilt)throw Error('Skyship construction failed');
+    keyAction('KeyO');if(!v013.flying)throw Error('Skyship boarding failed');
+    v013.ship.y=25;v013FlightTick(.016);
+    if(!v013.crownVisited)throw Error('Crown of Clouds discovery failed');
+    for(const n of v013.cloudNodes){v013.ship.x=n.x;v013.ship.y=n.y;v013.ship.z=n.z;P.x=n.x;P.y=n.y;P.z=n.z;if(!v013Interact()||!n.active)throw Error('Cloud beacon failed');}
+    const support=streetProps.find(p=>p.support&&p.hp>0);if(!support)throw Error('Cloud supports missing');
+    breakProp(support,1000);if(streetProps.filter(p=>p.support).some(p=>p.hp>0))throw Error('Structural collapse failed');
+    render(.016);gl.finish();if(gl.getError()!==gl.NO_ERROR)throw Error('GL error rendering v0.13 systems');
+    return {companion:v013.recruited[0],convoy:v013.convoy.done,boss:v013.bossDefeated,skyship:v013.skyshipBuilt,crown:v013.cloudNodes.filter(n=>n.active).length,collapsed:streetProps.filter(p=>p.support&&p.hp<=0).length};
+  });
+  console.log('Real-browser v0.13:',JSON.stringify(v013));
+\n  if(errors.length)throw Error(errors.join('; '));
 
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
