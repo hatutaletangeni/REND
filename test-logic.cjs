@@ -91,6 +91,30 @@ P.x=0;P.z=18;P.y=0;P.sick=0;const horn=spawn(0,13,false,false,'glasshorn');updat
 const gut=spawn(0,16,false,false,'gutterling');gut.hp=5;gut.cd=.5;const gutDist=dist(P,gut);update(.05);assert('wounded gutterling retreats during recovery',dist(P,gut)>gutDist);enemies.pop();
 P.sick=95;modCooldown=0;weaveIndex=0;assert('modular overload prevented',!castPattern()&&P.sick===95);
 resetGame();assert('new expedition resets resonance puzzle',memoryNodes.every(n=>!n.active)&&!echoReward&&weaveIndex===0);
+start();P.x=forge.x;P.z=forge.z;P.y=0;P.essence=12;forgeChoice=0;
+assert('forge purchases Oathbreaker',forgeSelected()&&activeEssence==='oath'&&P.forged&&P.essence===10);
+keyAction('KeyK');assert('forge selector cycles',forgeChoice===1);
+assert('forge purchases Swift Predator',forgeSelected()&&activeEssence==='swift'&&P.essence===7);
+assert('owned enchantment equips without repayment',forgeSelected()&&P.essence===7&&ownedEssences.length===2);
+P.x=0;P.z=18;P.y=0;P.ground=true;P.stamina=100;dodgeTime=0;dodgeCooldown=0;assert('Swift Predator reduces dodge cost',dodge()&&P.stamina===88);
+dodgeTime=0;dodgeCooldown=0;shotCooldown=0;P.weapon=1;P.stamina=100;attack();assert('Swift Predator reduces melee cost',P.stamina===96);
+P.x=forge.x;P.z=forge.z;P.y=0;forgeChoice=2;assert('Defiance recipe purchased',forgeSelected()&&P.essence===3&&weaponDamage({boss:true,max:180},20)===27&&weaponDamage({boss:false,max:32},20)===20);
+forgeChoice=3;assert('Last Breath recipe purchased',forgeSelected()&&P.essence===0);P.health=30;P.shield=0;damage(10);assert('Last Breath protects at low health',P.health===23.5);
+P.health=100;P.x=factionPost.x;P.z=factionPost.z;P.y=0;P.essence=4;factionChoice=3;
+assert('faction supply consumes resources and changes influence',supportFaction()&&P.essence===2&&factionStanding[3]===20&&factionInfluence[3]===28&&factionLeader()===3);
+assert('faction influence conserved',factionInfluence.reduce((a,b)=>a+b,0)===100);
+assert('second faction delivery progresses standing',supportFaction()&&P.essence===0&&factionStanding[3]===40&&!supportFaction());
+assert('unrestored bridge has no floor',floorY(bridge.x,bridge.z,bridge.y)<bridge.y);
+P.x=bridgeNode.x;P.z=bridgeNode.z;P.y=bridgeNode.y;P.sick=0;P.sight=false;modCooldown=0;weaveIndex=2;
+assert('bridge requires Aether-Sight',!castPattern()&&!bridge.active);
+P.sight=true;assert('manifest restores bridge',castPattern()&&bridge.active&&P.sick===12);
+assert('bridge is physically supported',floorY(bridge.x,bridge.z,bridge.y)===bridge.y);
+P.ground=true;P.vy=0;P.health=100;camYaw=Math.PI;keys.clear();keys.add('KeyW');for(let i=0;i<Math.ceil((bridgeCache.z-bridgeNode.z)/(5.7*.025));i++)update(.025);keys.clear();
+assert('walk over reconstructed bridge',P.z>bridgeCache.z-1&&Math.abs(P.y-bridge.y)<.15);
+let bridgeEss=P.essence;update(.01);interact();assert('bridge salvage rewarded once',bridge.rewarded&&P.essence===bridgeEss+3);update(.01);interact();assert('bridge salvage cannot duplicate',P.essence===bridgeEss+3);
+save();bridge.active=false;bridge.rewarded=false;ownedEssences=[];activeEssence='';factionStanding=[0,0,0,0,0];factionInfluence=[20,20,20,20,20];load();assert('v0.9 state persists',bridge.active&&bridge.rewarded&&ownedEssences.length===4&&activeEssence==='vigil'&&factionStanding[3]===40&&factionLeader()===3);
+resetGame();assert('new expedition resets v0.9 state',!bridge.active&&!bridge.rewarded&&!ownedEssences.length&&activeEssence===''&&factionStanding.every(v=>v===0));
+
 
 
 
