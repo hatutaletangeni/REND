@@ -29,4 +29,5 @@ jobs:
           path: |
             rend-smoke.png
             rend-forest.png
+            rend-mother.png
           if-no-files-found: ignore
