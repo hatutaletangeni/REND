@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.4
+# REND: The Unwritten World — Prototype 0.5
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -59,3 +59,13 @@ Real GPU visual validation remains outstanding. Parry and dodge are currently ke
 - `node test-logic.cjs` requires no dependencies. `npm install --no-save --package-lock=false playwright@1.51.1`, `npx playwright install chromium`, then `node test-browser.cjs` runs an actual Chromium smoke test and writes a screenshot. CI now includes this test.
 
 Actual shader compilation and rendered frame quality are still pending verification in the new browser workflow. No measured performance claim is made. Shadows are directional and local, not ray tracing or omnidirectional point-light shadows. The save key and game logic remain unchanged.
+
+
+## v0.5 — Character and creature art pass
+- Five shared sculpted mesh profiles (torso, limb, head, plate and leaf) with tapered silhouettes and smooth radial normals.
+- Kaelen has a shaped face, eyes, nose, brow, armor plates and equipment pouches. The Unfallen has heavier armor and crown-like spikes. Aether-Wraiths now use a separate floating spectral model with tendrils instead of humanoid legs.
+- Deterministic crystalline saplings and roots decorate available open spaces; no change to the original city seed, quest locations or save format.
+- 134 mock-WebGL assertions pass across four rendering capability configurations, including the new mesh and creature checks. These are not 134 unique gameplay tests.
+- CI runner pinned to Ubuntu 24.04 after the Ubuntu 26.04 Playwright install failure. Browser results remain pending verification.
+
+The new models are procedural prototypes, not authored production-quality characters. Skeletal animation, textured clothing, additional creature species and full interior exploration are still outstanding.
