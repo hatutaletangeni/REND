@@ -10,6 +10,11 @@ const tests=`
 const passed=[];function assert(name,value){if(!value)throw Error('FAIL '+name);passed.push(name);}
 start();render(.016);
 assert('world generated',buildings.length>40 && anchors.length>40 && enemies.length===8);
+assert('sculpted mesh types registered',['torso','limb','head','plate','leaf'].every(k=>meshes[k]?.count>0&&meshes[k].count%3===0));
+assert('crystal foliage generated',stat.leaf.length>0&&stat.leaf.length%16===0);
+for(let k in dyn)dyn[k].length=0;humanoid(0,0,0,0,1);assert('Kaelen sculpted geometry',dyn.torso.length===16&&dyn.head.length>=32&&dyn.limb.length>=16);
+for(let k in dyn)dyn[k].length=0;humanoid(0,0,0,0,1,true,false,false,true,{hit:0,windup:0});assert('distinct wraith geometry',dyn.crystal.length>=16*7&&dyn.head.length===16&&dyn.torso.length===16);
+render(.016);
 const firstUploads=uploadCount();render(.016);assert('static buffers reused',firstUploads>0&&uploadCount()===firstUploads);
 assert('finite light matrix',lightMatrix(0,1,18).length===16&&lightMatrix(0,1,18).every(Number.isFinite));
 assert('four local lights selected',nearLights(0,0,18).length===4&&nearLights(0,0,18).every(l=>l.p.length===4&&l.c.length===3));
