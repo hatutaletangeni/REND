@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.10
+# REND: The Unwritten World — Prototype 0.11
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -119,3 +119,12 @@ Limitations: the enchantments use a shared Essence currency rather than individu
 - 566 simulated assertions pass across four rendering modes; previous v0.9 workflow #29 passed both logic and Chromium browser jobs. Expanded browser checks now exercise forest entry, contracts, memory shrines and forest rendering, with city and forest screenshot artifacts. Latest v0.10 browser result pending.
 
 Limitations: forest terrain is largely flat with procedural vegetation, not a finished biome with authored assets. The guardian is an elite Glasshorn, not the full Mother of Roots boss. Faction NPCs fight one another but cannot yet be attacked or recruited by the player; convoys follow fixed routes and the simulation runs only during gameplay. No new weapon classes, full cinematic campaign, skeletal rigs or large-scale structural collapse in this update. Original save key remains supported.
+
+
+## v0.11 — Mother of Roots and faction combat
+- Added a triangulated elevation mesh with smooth normals, raised forest flanks, collision-ground support and a winding stylized stream with animated surface ripples. The central forest valley and existing quest locations stay flat for save compatibility.
+- The Mother of Roots replaces the elite Glasshorn guardian in the existing forest encounter slot, retaining 125 health and existing defeated-guardian save compatibility. Its unique procedural bark-and-branch model has a glowing crown. Targeted root strikes are telegraphed; below half health the boss gains faster windups and a radial canopy pulse. Move outside the warning rings or stagger the boss.
+- At Rootgate, select a faction with L and pledge or return to neutral with Y. While pledged, sword and pistol attacks can target hostile patrols and convoys. Allies are excluded from faction targeting. Provoked patrols retaliate, and defeated patrols or intercepted convoys transfer influence, grant Essence and reputation. Disabled convoys recover after eighteen seconds. Allegiance, interceptions and combat counts persist.
+- 658 simulated assertions passed across four rendering modes, including the new terrain, boss, faction target selection, retaliation and save tests. v0.10 workflow #37 passed. The expanded Chromium suite includes Mother of Roots and faction combat checks and a boss screenshot artifact; latest v0.11 result pending.
+
+Limitations: stream is a stylized animated surface, not fluid simulation; no swimming, waterfall or hydraulic erosion. Terrain height support uses an analytic surface approximated by the rendered mesh. Faction combat is opt-in, with simple pursuit/retaliation and no full convoy escort, recruitment or formations. The Mother uses procedural articulated geometry, not a skinned authored rig. Ashen Expanse, merchants, additional weapon classes and cinematic campaign expansion are still pending.
