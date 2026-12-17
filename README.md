@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.12
+# REND: The Unwritten World — Prototype 0.13
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -8,6 +8,7 @@ A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packag
 - 1: Rendblade; 2: Echo pistol; left mouse or Z: attack; R: reload.
 - V: toggle Aether-Sight; Q: Sever blast; X: Bind shield.
 - E: interact with nearby objects; Escape: pause and save.
+- **O**: board / disembark from a completed skyship. While flying, WASD steers, Space climbs and C descends.
 - Touch controls are provided for coarse-pointer devices; drag the scene to look around. Not device-tested.
 
 ## First quest
@@ -138,3 +139,19 @@ Limitations: stream is a stylized animated surface, not fluid simulation; no swi
 - 754 simulated assertions passed across four graphics capability configurations. v0.11 workflow #43 passed both logic and Chromium tests. New browser tests exercise desert entry, weapon purchases, echo discoveries and sandstorm rendering, with an additional screenshot artifact.
 
 Limitations: desert terrain and assets are procedural, sandstorm visuals are particles rather than volumetric weather, and the vault guardian is an elite existing creature, not the full Walking Horizon boss. The traders are interaction points rather than animated merchant NPCs. Bow uses hitscan and shared ammo, not ballistic projectiles. Convoy escorts, companions, waterfalls, cinematic campaign and structural destruction remain pending. Latest v0.12 browser workflow is not yet confirmed.
+
+
+## v0.13 — The Walking Horizon
+
+The v0.13 development branch introduces the next campaign layer while retaining the original offline-first WebGL 2 build and the v0.12 save key.
+
+- **The Walking Horizon:** a large, three-phase desert boss with a telegraphed ground rupture, armour phases and an expanded health pool. It appears after both horizon echoes are recovered.
+- **Recruitable companions:** Mira, Rook and Sable can be recruited at the forest and desert camps for two Essences each. Recruited allies follow Kaelen and assist against nearby enemies.
+- **Convoy escort:** start the Ashen Expanse convoy at the route entrance, protect its health while it travels to the vault, and receive Essences and ammunition on arrival.
+- **Skyship construction and flight:** after defeating the desert boss and recovering the archive, construct a skyship at the vault for five Essences. Press O nearby to board; WASD steers, Space climbs and C descends.
+- **The Crown of Clouds:** flying above the Ashen Expanse reveals three cloud-memory beacons. Recover all three to complete the region's first objective and unlock its reward.
+- **Cinematic campaign beats:** boss arrival, convoy departure and arrival, skyship launch and Crown discovery now receive title-card sequences.
+- **Animation pass:** companion locomotion, boss gait, convoy wheels and skyship hover / flight effects are animated procedurally.
+- **Structural destruction:** Crown bridge supports are destructible; breaking one triggers a connected support collapse with debris and a cinematic warning.
+
+The v0.13 branch is an incremental gameplay prototype. Character and vehicle meshes remain procedural, the skyship flight model is intentionally arcade-like, the Crown is a first-pass floating region, and the convoy is a lightweight escort simulation rather than a full traffic / faction simulation. Actual device playtesting and browser rendering validation are still required. Existing v0.12 saves remain readable; v0.13 progression is stored in an optional nested save field.
