@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.3
+# REND: The Unwritten World — Prototype 0.4
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -47,3 +47,15 @@ GPU shader compilation, interactive visual quality and actual frame rates have n
 - 24 mock-WebGL logic checks pass, including attack timing, parry and original quest/save regression.
 
 Real GPU visual validation remains outstanding. Parry and dodge are currently keyboard-only; the art is still procedural, not production-quality models. No bloom or dynamic shadow maps yet.
+
+
+## v0.4 — Cinematic rendering pipeline
+- High: 2048² player-local directional shadow map with 3×3 filtered sampling, plus separable half-resolution bloom.
+- Performance: reduced internal resolution and bloom; shadow pass disabled.
+- Low: direct rendering, no shadow or post-process passes.
+- HDR uses RGBA16F where EXT_color_buffer_float and framebuffer completeness permit; otherwise RGBA8 bloom or direct rendering.
+- Four nearest local lights illuminate geometry, including street lamps, anchor/relay and active Aether effects.
+- 118 mock-WebGL assertions passed across HDR, LDR, incomplete framebuffer and unavailable framebuffer modes (shared gameplay checks repeated in each).
+- `node test-logic.cjs` requires no dependencies. `npm install --no-save --package-lock=false playwright@1.51.1`, `npx playwright install chromium`, then `node test-browser.cjs` runs an actual Chromium smoke test and writes a screenshot. CI now includes this test.
+
+Actual shader compilation and rendered frame quality are still pending verification in the new browser workflow. No measured performance claim is made. Shadows are directional and local, not ray tracing or omnidirectional point-light shadows. The save key and game logic remain unchanged.
