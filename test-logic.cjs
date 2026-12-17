@@ -148,6 +148,31 @@ const delivery=territories[contract.target];P.x=delivery.x;P.z=delivery.z;P.y=0;
 P.x=forest.camp.x;P.z=forest.camp.z;assert('completed faction contract cannot repeat',!supplyContract());
 save();contractDone[4]=false;load();assert('completed contract persists',contractDone[4]);
 render(.016);resetGame();assert('new expedition resets forest and regional simulation',!forest.visited&&forest.stage===0&&enemies.length===8&&warEvents===0&&territories[0].owner===3);assert('new expedition resets contract history',!contract&&contractDone.every(v=>!v));
+start();assert('forest heightfield mesh registered',meshes.forestTerrain.count>40000&&stat.forestTerrain.length===16);
+assert('forest valley remains flat',forestElevation(0,170)===0);
+const hill=forestElevation(100,180);assert('mountain flanks support traversal',hill>8&&floorY(100,180,0)===hill);
+P.x=0;P.z=122;P.y=0;update(.01);assert('new forest encounter spawned',forest.visited&&enemies.some(e=>e.guardian&&e.rootPhase===1));
+const mother=enemies.find(e=>e.guardian);for(let k in dyn)dyn[k].length=0;drawMother(mother);assert('Mother of Roots has unique branches and crown',dyn.leaf.length===96&&dyn.limb.length===192&&dyn.torso.length===16);
+P.x=mother.x;P.z=mother.z-8;P.y=0;P.health=100;mother.cd=0;update(.01);assert('Mother telegraphs targeted roots',mother.rootAttack==='roots'&&mother.windup>1);
+let rootTarget=mother.rootTarget;P.x=rootTarget.x+5;assert('root attack avoids displaced player',resolveStrike(mother)==='miss'&&P.health===100);
+P.x=mother.x;P.z=mother.z-4;P.health=100;mother.windup=0;hit(mother,65);assert('Mother second phase triggers at half health',mother.rootPhase===2&&mother.hp===60);
+mother.rootCycle=1;mother.cd=0;update(.01);assert('Mother second phase telegraphs canopy pulse',mother.rootAttack==='pulse');
+mother.windup=0;assert('canopy pulse damages nearby player',resolveStrike(mother)==='root'&&P.health===78);
+mother.rootAttack='pulse';mother.windup=1;mother.stagger=1;update(.01);assert('stagger interrupts root attacks',mother.rootAttack===''&&mother.windup===0);
+P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;P.health=100;factionChoice=3;assert('player initially neutral',allegiance===-1&&factionTarget(48,-1)===null);
+assert('player can pledge a faction at sanctuary',chooseAllegiance()&&allegiance===3);
+let rival=patrols[0],ally=patrols[3];P.x=0;P.z=140;P.y=0;camYaw=0;rival.x=0;rival.z=138;rival.hp=100;rival.cd=0;ally.x=0;ally.z=139;ally.hp=100;
+assert('targeting ignores allied patrols',factionTarget(4,-.05)?.actor===rival);
+assert('friendly fire blocked',!strikeFaction({actor:ally,kind:'patrol'},99)&&ally.hp===100);
+shotCooldown=0;P.weapon=1;P.stamina=100;attack();assert('melee attack damages enemy faction and provokes response',rival.hp===74&&rival.aggro>0);
+P.health=100;warClock=0;tickWar(.5);assert('provoked patrol retaliates',P.health===91);
+let kills=warKills;assert('player defeat of rival patrol recorded',strikeFaction({actor:rival,kind:'patrol'},100)&&rival.hp===0&&warKills===kills+1&&rival.respawn>0);
+const enemyConvoy=convoys[1];enemyConvoy.x=0;enemyConvoy.z=138;let oldIntercept=interceptions;assert('convoy interception recorded',strikeFaction({actor:enemyConvoy,kind:'convoy'},100)&&enemyConvoy.disabled===18&&interceptions===oldIntercept+1);
+let oldZ=enemyConvoy.z;tickWar(.5);assert('disabled convoy stops delivering',enemyConvoy.z===oldZ&&enemyConvoy.disabled===17.5);
+save();allegiance=-1;warKills=0;interceptions=0;load();assert('combat allegiance and interception state persists',allegiance===3&&warKills===kills+1&&interceptions===oldIntercept+1&&convoys[1].disabled>0);
+P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;factionChoice=3;assert('player can return to neutral',chooseAllegiance()&&allegiance===-1);
+resetGame();assert('new expedition resets faction combat',allegiance===-1&&warKills===0&&interceptions===0);
+
 
 
 
