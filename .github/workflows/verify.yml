@@ -30,4 +30,5 @@ jobs:
             rend-smoke.png
             rend-forest.png
             rend-mother.png
+            rend-desert.png
           if-no-files-found: ignore
