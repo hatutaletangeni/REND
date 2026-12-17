@@ -121,6 +121,29 @@ P.z=18;boss.slam=true;dodgeTime=.2;assert('slam can be dodged',resolveStrike(bos
 dodgeTime=0;boss.slam=true;assert('slam damages within radius',resolveStrike(boss)==='slam'&&P.health===76);
 boss.slam=true;boss.windup=.8;boss.stagger=1;update(.01);assert('stagger interrupts boss slam',!boss.slam&&boss.windup===0);
 enemies.pop();resetGame();
+start();assert('forest terrain and trees generated',forest.trees.length>55&&forest.lights.length>8&&forest.shrines.length===3);
+const tree=forest.trees[0];assert('forest tree trunk collision',collides(tree.x,tree.z,0)&&!collides(tree.x,tree.z,tree.h+1));
+assert('trees block line of sight',blockedLine(tree.x-2,tree.z,tree.x+2,tree.z));
+P.x=0;P.z=100;P.y=0;P.ground=true;P.vy=0;camYaw=Math.PI;keys.clear();keys.add('KeyW');for(let i=0;i<70;i++)update(.025);keys.clear();
+assert('seamless southern region entry',P.z>103&&forest.visited&&enemies.length===12);
+enterForest();assert('forest encounters spawn once',enemies.length===12&&enemies.filter(e=>e.guardian).length===1);
+P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;P.health=40;P.sick=75;update(.01);interact();assert('forest sanctuary restores vitality',P.health===85&&Math.abs(P.sick-15)<.01);
+P.x=forest.shrines[0].x;P.z=forest.shrines[0].z;P.y=0;P.sight=false;update(.01);interact();assert('living memory requires Sight',forest.stage===0);
+P.sight=true;let beforeForest=P.essence;for(let n of forest.shrines){P.x=n.x;P.z=n.z;P.y=0;update(.01);interact();}
+assert('three living memories recorded',forest.stage===3&&forest.shrines.every(n=>n.active)&&P.essence===beforeForest+3);
+P.x=forest.heart.x;P.z=forest.heart.z;P.y=0;update(.01);interact();assert('heart guardian gates reward',forest.stage===3);
+let guardian=enemies.find(e=>e.guardian);hit(guardian,200);assert('guardian is independent of original boss quest',P.stage===0&&guardian.hp<=0);
+let beforeHeart=P.essence;update(.01);interact();assert('heart quest completed',forest.stage===4&&P.essence===beforeHeart+6);
+update(.01);interact();assert('heart reward not duplicated',P.essence===beforeHeart+6);
+const p0=patrols[0],p1=patrols[1];for(let p of patrols.slice(2)){p.hp=0;p.respawn=20;}p0.x=0;p0.z=140;p0.hp=100;p0.cd=0;p1.x=1;p1.z=140;p1.hp=10;p1.cd=0;const ev=warEvents;
+tickWar(.5);assert('rival patrols autonomously fight',p1.hp===0&&p1.respawn>0&&warEvents>ev);
+const convoy=convoys[0];convoy.z=199.9;const deliveries=convoy.deliveries;tickWar(.5);assert('convoy independently delivers supplies',convoy.deliveries===deliveries+1&&convoy.z===122);
+assert('regional influence conserved',factionInfluence.reduce((a,b)=>a+b,0)===100&&factionInfluence.every(v=>v>=0));
+const territory=territories[0];territory.owner=3;territory.challenger=0;territory.progress=7;for(let p of patrols){p.hp=0;p.respawn=10;}p0.hp=100;p0.x=0;p0.z=territory.z;p0.cd=1;tickWar(.5);assert('uncontested patrol captures territory',territory.owner===0);
+save();let eventsSaved=warEvents;forest.stage=0;forest.visited=false;resetWar();load();assert('forest quest and defeated guardian persist',forest.stage===4&&forest.visited&&enemies.length===12&&enemies.find(e=>e.guardian).hp===0);
+assert('patrol convoy and territory state persists',warEvents===eventsSaved&&territories[0].owner===0&&convoys[0].deliveries===deliveries+1);
+render(.016);resetGame();assert('new expedition resets forest and regional simulation',!forest.visited&&forest.stage===0&&enemies.length===8&&warEvents===0&&territories[0].owner===3);
+
 
 
 
