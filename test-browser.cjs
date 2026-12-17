@@ -36,6 +36,21 @@ const path=require('node:path');
     return {bridge:bridge.active,reward:bridge.rewarded,essence:activeEssence,faction:factions[factionLeader()].name};
   });
   console.log('Real-browser gameplay:',JSON.stringify(gameplay));
+  const woodland=await page.evaluate(()=>{
+    resetGame();start();P.x=0;P.z=100;P.y=0;P.ground=true;P.vy=0;camYaw=Math.PI;keys.clear();keys.add('KeyW');for(let i=0;i<70;i++)update(.025);keys.clear();
+    if(!forest.visited||enemies.length!==12)throw Error('Forest entry failed');
+    P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;factionChoice=4;
+    if(!supplyContract())throw Error('Contract acceptance failed');
+    const target=territories[contract.target];P.x=target.x;P.z=target.z;if(!supplyContract())throw Error('Contract delivery failed');
+    P.sight=true;for(let n of forest.shrines){P.x=n.x;P.z=n.z;P.y=0;update(.01);interact();}
+    if(forest.stage!==3)throw Error('Forest quest failed');
+    P.x=0;P.z=175;P.y=0;eye=[0,4,168];camYaw=Math.PI;render(.016);gl.finish();
+    if(gl.getError()!==gl.NO_ERROR)throw Error('GL error in forest');
+    return {trees:forest.trees.length,memories:forest.stage,contract:contractDone[4],patrols:patrols.length};
+  });
+  console.log('Real-browser forest:',JSON.stringify(woodland));
+  await page.screenshot({path:'rend-forest.png'});
+
   if(errors.length)throw Error(errors.join('; '));
 
  }finally{await browser.close()}
