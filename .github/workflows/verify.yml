@@ -26,5 +26,7 @@ jobs:
         if: always()
         with:
           name: rend-browser-screenshot
-          path: rend-smoke.png
+          path: |
+            rend-smoke.png
+            rend-forest.png
           if-no-files-found: ignore
