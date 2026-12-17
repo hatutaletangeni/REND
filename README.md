@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.6
+# REND: The Unwritten World — Prototype 0.7
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -79,3 +79,13 @@ The new models are procedural prototypes, not authored production-quality charac
 - 218 simulated assertions pass across the four rendering capability modes. Previous v0.5 GitHub Actions run #13 passed both logic and actual Chromium WebGL smoke tests after the runner fix.
 
 Limitations: the new interiors occupy ground floors only; full multi-story interiors, stairs, authored textures, skeletal animation, additional creature species and large-scale structural destruction remain unfinished. Props have simple box collision; furniture is largely decorative. The new v0.6 browser run must still be verified. Existing saves load without requiring new fields.
+
+
+## v0.7 — Upper archives and creature diversity
+- The three enterable buildings now contain walkable second floors, eighteen-step staircases, upper archive caches, extra lighting and indoor camera adjustments. Walk up the stairs at the right side of each building; press E near an archive cache.
+- Breakable glass-like partitions on upper floors have collision, produce debris and persist across saves. Upper archive rewards are one-time and save-compatible.
+- Gargoyles, Gutterlings and Glasshorns have different procedural silhouettes, animated limbs, health, speed, attack reach, windup and damage; they replace selected existing hostile encounters without changing the eight original save slots. Glasshorns in this prototype are territorial enemies, not simulated wildlife.
+- Added blade energy inlay, grip and pommel, pistol barrel and grip details, and animated shield rings.
+- 282 simulated assertions pass across four rendering configurations, including walking up stairs, save persistence, glass destruction and creature geometry. Existing saves remain supported.
+
+Limitations: the new creature models use procedural geometry, not skinned skeletal meshes. Glass is an opaque stylized material; whole-building collapse and full tower interiors are not implemented. Actual v0.7 Chromium verification is pending. The stairs and upper floor are tested through simulated movement, not manually playtested.
