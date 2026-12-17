@@ -1,4 +1,4 @@
-# REND: The Unwritten World — Prototype 0.7
+# REND: The Unwritten World — Prototype 0.8
 
 A standalone 3D action-RPG prototype of the Neon Necropolis. No internet, packages, asset downloads, or installation are required. Open `index.html` in a WebGL 2-capable desktop browser (Edge, Chrome, Firefox). Enable graphics acceleration if needed. If file-based local storage is restricted, run `python -m http.server 8000` from this folder and open `http://localhost:8000`. The prototype uses a custom WebGL 2 renderer, not Unreal Engine.
 
@@ -89,3 +89,13 @@ Limitations: the new interiors occupy ground floors only; full multi-story inter
 - 282 simulated assertions pass across four rendering configurations, including walking up stairs, save persistence, glass destruction and creature geometry. Existing saves remain supported.
 
 Limitations: the new creature models use procedural geometry, not skinned skeletal meshes. Glass is an opaque stylized material; whole-building collapse and full tower interiors are not implemented. Actual v0.7 Chromium verification is pending. The stairs and upper floor are tested through simulated movement, not manually playtested.
+
+
+## v0.8 — Resonance and material detail
+- Added local-coordinate procedural cloth weave, scratched metal, skin grain and stone shading with distinct specular responses; textures require no external assets.
+- **J** cycles four Weave patterns, **H** casts the selected pattern: Bind/Motion staggers nearby enemies (16 sickness), Invert/Motion pushes them away (19), Manifest/Memory awakens archive resonances (12), and Sever/Matter retains the original area attack (21). Q and X remain direct shortcuts.
+- Optional quest: The Three Remember. Use Aether-Sight on the second floors of the Memory Clinic, Transit Archive and Relay Workshop, select Manifest/Memory and cast near each unawakened resonance. All three grant a one-time reward of five Essences and sixteen reserve rounds. Puzzle progress and selected pattern persist in saves.
+- Gargoyles resist physical damage outside windup/stagger windows; Aether bypasses this defense. Wounded Gutterlings retreat during recovery. Glasshorns telegraph a collision-checked charge toward a recorded target; stagger interrupts it. The charge is currently resolved in a short discrete movement sequence, not a fully animated continuous dash.
+- 354 simulated assertions pass across four capability modes (shared checks repeated per mode). v0.7 workflow #20 passed both logic and Chromium rendering; v0.8 browser verification is still pending.
+
+Limitations: material detail is procedural shader work, not hand-painted textures or physically based asset scans. The modular Weave system uses four curated patterns rather than a fully composable spell grammar. Skeletal animation, expanded Myth-Forge choices, large-scale destruction and new world regions remain unfinished. Existing saves remain compatible.
