@@ -227,7 +227,7 @@ for(const n of v013.cloudNodes){v013.ship.x=n.x;v013.ship.y=n.y;v013.ship.z=n.z;
 assert('all three Crown memories complete the region',v013.cloudNodes.every(n=>n.active));
 const support=streetProps.find(p=>p.support&&p.hp>0);breakProp(support,1000);
 assert('structural support destruction collapses connected supports',streetProps.filter(p=>p.support).every(p=>p.hp<=0));
-save();const v013Save=JSON.parse(store['rend-save-v1']).v013;
+save();const v013Save=JSON.parse(localStorage.getItem('rend-save-v1')).v013;
 assert('v0.13 progression persists in an optional save extension',v013Save.bossDefeated&&v013Save.skyshipBuilt&&v013Save.recruited.includes('rook')&&v013Save.cloudNodes.every(Boolean));
 }
 \nreturn passed;
