@@ -61,6 +61,19 @@ save();prop.hp=prop.max;room.cache.taken=false;load();assert('destroyed props an
 P.sick=0;weave('shield');assert('Aether shockwave generated',spellFX.length===1&&spellFX[0].life>0);
 for(let i=0;i<15;i++)update(.05);assert('shockwave expires',spellFX.length===0);
 resetGame();assert('new expedition restores environment',prop.hp===prop.max&&!room.cache.taken&&debris.length===0);
+assert('three two-storey rooms',interiors.every(b=>b.upper===4.2&&b.platforms.length>=3&&b.stairs.steps===18));
+assert('upper room navigable',!collides(room.x,room.z,room.upper));
+assert('upper platform supports player',floorY(room.upperCache.x,room.upperCache.z,room.upper)===room.upper);
+start();P.x=room.stairs.x;P.z=room.stairs.start+.08;P.y=0;P.ground=true;P.vy=0;camYaw=0;keys.clear();keys.add('KeyW');for(let i=0;i<Math.ceil((room.stairs.start-room.stairs.end+.35)/(5.7*.025));i++)update(.025);keys.clear();
+assert('walk up physical staircase',P.y>=room.upper-.25&&P.z<=room.stairs.end+.2);
+const glass=streetProps.find(p=>p.id==='glass-1');assert('glass panel blocks upper floor',collides(glass.x,glass.z,room.upper));
+const lootBeforeGlass=loot.length;assert('glass breaks without salvage duplication',breakProp(glass,100)&&loot.length===lootBeforeGlass&&!collides(glass.x,glass.z,room.upper));
+P.x=room.upperCache.x;P.z=room.upperCache.z;P.y=room.upper;P.vy=0;let archiveEss=P.essence;update(.01);interact();assert('upper archive accessible and rewards player',room.upperCache.taken&&P.essence===archiveEss+2);
+save();glass.hp=glass.max;room.upperCache.taken=false;load();assert('upper archive and glass persistence',room.upperCache.taken&&glass.hp===0);
+assert('three creature species in city',Object.keys(creatureStats).every(k=>enemies.some(e=>e.species===k)));
+for(let species of Object.keys(creatureStats)){const actor=enemies.find(e=>e.species===species);assert(species+' unique health and attack stats',actor.max===creatureStats[species].hp&&creatureStats[species].damage>0);for(let k in dyn)dyn[k].length=0;drawCreature(actor);assert(species+' model has articulated geometry',dyn.torso.length>0&&dyn.limb.length>=16&&dyn.head.length>0);}
+render(.016);resetGame();assert('new expedition restores upper floor objects',!room.upperCache.taken&&glass.hp===glass.max);
+
 
 return passed;
 `;
