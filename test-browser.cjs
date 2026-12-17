@@ -50,6 +50,17 @@ const path=require('node:path');
   });
   console.log('Real-browser forest:',JSON.stringify(woodland));
   await page.screenshot({path:'rend-forest.png'});
+  const conflict=await page.evaluate(()=>{
+    P.x=forest.camp.x;P.z=forest.camp.z;P.y=0;factionChoice=3;if(!chooseAllegiance())throw Error('Pledge failed');
+    const enemy=patrols[0];P.x=0;P.z=140;camYaw=0;enemy.x=0;enemy.z=138;enemy.hp=100;shotCooldown=0;P.weapon=1;P.stamina=100;
+    attack();if(enemy.hp>=100||!enemy.aggro)throw Error('Faction combat failed');
+    const mother=enemies.find(e=>e.guardian);hit(mother,65);if(mother.rootPhase!==2)throw Error('Mother phase failed');
+    P.x=0;P.z=198;P.y=0;camYaw=Math.PI;eye=[0,4,191];render(.016);gl.finish();if(gl.getError()!==gl.NO_ERROR)throw Error('GL error at Mother encounter');
+    return {allegiance,enemyHP:enemy.hp,motherPhase:mother.rootPhase,elevation:forestElevation(100,180)};
+  });
+  console.log('Real-browser conflict:',JSON.stringify(conflict));
+  await page.screenshot({path:'rend-mother.png'});
+
 
   if(errors.length)throw Error(errors.join('; '));
 
