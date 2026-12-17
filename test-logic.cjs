@@ -13,6 +13,16 @@ assert('world generated',buildings.length>40 && anchors.length>40 && enemies.len
 const firstUploads=uploadCount();render(.016);assert('static buffers reused',firstUploads>0&&uploadCount()===firstUploads);
 keys.add('KeyW');update(.1);keys.clear();assert('movement',P.z<18);
 const before=P.stamina;P.ground=true;const beforeZ=P.z;keys.add('KeyW');keyAction('KeyC');keys.clear();assert('dodge costs stamina',dodgeTime>0&&P.stamina===before-20);const hp=P.health;damage(20);assert('dodge invulnerability',P.health===hp);update(.1);assert('dodge moves character',P.z<beforeZ);assert('dodge cooldown',!dodge());for(let i=0;i<16;i++)update(.05);assert('dodge ends',dodgeTime===0);damage(10);assert('damage resumes',P.health===hp-10);
+
+P.x=0;P.z=18;P.y=0;P.weapon=1;P.stamina=100;P.shield=0;camYaw=0;
+const foe=spawn(0,16.4);const prior=P.health;
+update(.01);assert('enemy windup before damage',foe.windup>0&&P.health===prior);
+update(.25);assert('windup delays damage',P.health===prior&&foe.windup>0);
+assert('parry activates',parry()&&P.stamina<100);update(.25);assert('timed parry prevents strike and staggers',P.health===prior&&foe.stagger>0);
+assert('parry cooldown',!parry());parryTime=0;parryCooldown=0;foe.stagger=0;foe.windup=.05;P.z=22;update(.1);assert('strike misses outside reach',P.health===prior);
+P.z=18;foe.windup=.05;update(.1);assert('unparried strike damages',P.health===prior-8);
+P.stamina=5;shotCooldown=0;P.attack=0;attack();assert('exhausted melee blocked',P.attack===0);
+P.health=100;P.stamina=100;enemies.pop();
 keyAction('KeyV');keyAction('KeyQ');assert('sight and weave',P.sight&&P.sick>=20);
 P.x=anchor.x;P.z=anchor.z;P.y=0;update(.01);interact();assert('anchor recovery',P.sick===0);
 P.x=echo.x;P.z=echo.z;P.y=0;P.sight=true;update(.01);interact();assert('echo progression',P.stage===1&&P.essence===1);
